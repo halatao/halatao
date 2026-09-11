@@ -1,7 +1,7 @@
 // Generated content: guides for commercial evaluation. Safe to edit manually.
 
 import { buildInquiryHref, definePage } from "@/content/builders";
-import type { ContentPage, FAQItem, Locale } from "@/content/types";
+import type { ContentPage, FAQItem, Locale, LinkRecord } from "@/content/types";
 
 type GuideSeed = {
   translationKey: string;
@@ -19,6 +19,8 @@ type GuideSeed = {
   outcome: string[];
   faq: FAQItem[];
   related: string[];
+  translationAvailability?: ContentPage["translationAvailability"];
+  priorityLinks?: LinkRecord[];
 };
 
 function guide(seed: GuideSeed): ContentPage {
@@ -77,6 +79,7 @@ function guide(seed: GuideSeed): ContentPage {
     ],
     faq: seed.faq,
     related: seed.related,
+    priorityLinks: seed.priorityLinks,
     fit: {
       for: seed.outcome,
       notFor: isCs ? ["obecné kariérní rady"] : ["generic career advice"],
@@ -84,10 +87,81 @@ function guide(seed: GuideSeed): ContentPage {
     seo: { title: seed.title, description: seed.description },
     schema: { includeFaq: true },
     indexable: true,
+    ...(seed.translationAvailability ? { translationAvailability: seed.translationAvailability } : {}),
   });
 }
 
 export const guidePages: ContentPage[] = [
+  guide({
+    translationKey: "guide-how-much-does-a-company-website-cost",
+    locale: "cs",
+    // Czech-only: the target query is Czech and the English informational layer
+    // is withdrawn from the index (src/content/indexation.ts).
+    translationAvailability: "unavailable",
+    slug: "kolik-stoji-firemni-web",
+    title: "Kolik stojí firemní web a co cenu určuje | Halatao",
+    breadcrumbLabel: "Kolik stojí firemní web a co cenu určuje",
+    description: "Z čeho se skládá cena firemního webu, proč se nabídky liší řádově a jak poznat, co v ceně opravdu je. Včetně orientačních cen podle rozsahu.",
+    primaryQuery: "tvorba webových stránek cena",
+    heroTitle: "Proč se nabídky na web liší od pár tisíc po statisíce",
+    heroSubtitle: "Cena webu není daná počtem stránek. Určuje ji rozsah obsahu, funkce navíc a to, kdo web po spuštění spravuje.",
+    intro: [
+      "Když si necháte nacenit firemní web, dostanete nabídky, které se liší i desetinásobně. Nejde o nafouknuté marže, ale o to, že každá nabídka počítá s jiným rozsahem a jinou mírou toho, co si po spuštění zvládnete sami.",
+      "Tenhle průvodce popisuje, z čeho se cena skládá, a přidává orientační rozpětí, ve kterých weby dodávám.",
+    ],
+    steps: [
+      "Určete cíl webu: má vysvětlit nabídku, přivést poptávku, nebo zastoupit katalog produktů.",
+      "Spočítejte stránky s vlastním obsahem, ne šablonové varianty jedné stránky.",
+      "Vyjasněte, které části budete chtít měnit sami a které mohou zůstat pevné.",
+      "Zvlášť pojmenujte funkce navíc: kalkulaci, filtrování, napojení na e-mail, CRM nebo jiný systém.",
+      "Zjistěte, kdo dodá texty a fotografie, protože to bývá největší skrytá položka.",
+      "Nechte si potvrdit pevnou cenu na konkrétní rozsah, ne odhad hodinové sazby bez stropu.",
+    ],
+    mistakes: [
+      "porovnávání nabídek jen podle koncové částky bez rozsahu",
+      "odkládání obsahu na poslední chvíli, což protáhne celý projekt",
+      "objednání katalogu, když stačí přehledná stránka služby",
+      "opomenutí provozu: domény, hostingu a dalších úprav po spuštění",
+      "výběr platformy, ze které se web později těžko stěhuje",
+    ],
+    outcome: [
+      "jednostránkový web od 6 900 Kč pro jednu službu, menší firmu nebo kampaň",
+      "vícestránkový firemní web od 10 900 Kč se samostatnými stránkami obsahu",
+      "katalog nebo web s vlastními funkcemi od 14 900 Kč",
+      "pevná cena potvrzená na konkrétní rozsah před zahájením",
+    ],
+    faq: [
+      {
+        question: "Proč je jeden web za 7 tisíc a jiný za 70 tisíc?",
+        answer: "Rozdíl je v rozsahu obsahu, vlastních funkcích a v tom, kolik návrhové práce web dostane. Jednostránková prezentace jedné služby a katalog s kategoriemi, filtrováním a napojením na firemní systém jsou dvě různé věci.",
+      },
+      {
+        question: "Platí se něco dál po spuštění?",
+        answer: "Doména a provoz ano, ale u menších webů jde o nízké nebo nulové infrastrukturní náklady. Žádné povinné měsíční licence za platformu neúčtuji.",
+      },
+      {
+        question: "Je levnější WordPress?",
+        answer: "Na začátku často ano, ale platíte za to průběžnými aktualizacemi pluginů a rizikem, že se navzájem rozbijí. Weby stavím jako samostatnou aplikaci, kterou lze předat i přesunout jinam.",
+      },
+      {
+        question: "Co když nemám hotové texty?",
+        answer: "To je běžné. Strukturu a pořadí informací navrhnu a doladíme je společně. Počítejte ale s tím, že obsah bývá nejčastější důvod, proč se projekt protáhne.",
+      },
+    ],
+    related: [
+      "service-company-websites",
+      "hub-services",
+      "references",
+      "guide-how-to-estimate-a-custom-web-app",
+      "comparison-custom-vs-saas",
+      "inquiry",
+    ],
+    priorityLinks: [
+      { label: "Prohlédnout službu tvorby firemních webů", href: "/cs/sluzby/tvorba-webovych-stranek/" },
+      { label: "Podívat se na hotové weby", href: "/cs/reference/" },
+      { label: "Nechat si nacenit konkrétní web", href: "/cs/kontakt/" },
+    ],
+  }),
   guide({
     translationKey: "guide-how-to-scope-a-custom-web-application",
     locale: "cs",

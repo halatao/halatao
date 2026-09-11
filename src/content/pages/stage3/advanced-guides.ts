@@ -1,7 +1,7 @@
 // Generated content: advanced guides for stage 3. Safe to edit manually.
 
 import { buildInquiryHref, definePage } from "@/content/builders";
-import type { ContentPage, FAQItem, Locale } from "@/content/types";
+import type { ContentPage, FAQItem, Locale, LinkRecord } from "@/content/types";
 
 type AdvancedGuideSeed = {
   translationKey: string;
@@ -18,6 +18,7 @@ type AdvancedGuideSeed = {
   faq: FAQItem[];
   fitFor: string[];
   related: string[];
+  priorityLinks?: LinkRecord[];
 };
 
 function advancedGuide(seed: AdvancedGuideSeed): ContentPage {
@@ -44,6 +45,7 @@ function advancedGuide(seed: AdvancedGuideSeed): ContentPage {
     sections: seed.sections,
     faq: seed.faq,
     related: seed.related,
+    priorityLinks: seed.priorityLinks,
     fit: { for: seed.fitFor, notFor: isCs ? ["obecné neprojektové čtení"] : ["generic reading with no connection to a real project"] },
     seo: { title: seed.title, description: seed.description },
     schema: { includeFaq: true },
@@ -205,6 +207,11 @@ export const advancedGuidePages: ContentPage[] = [
       "týmy, které potřebují zúžit rozsah bez ztráty praktické hodnoty",
     ],
     related: ["guide-how-to-scope-a-custom-web-application", "service-custom-web-app-development", "use-case-client-portal", "comparison-custom-vs-saas"],
+    priorityLinks: [
+      { label: "Kdo navrhne a vyvine webovou aplikaci na míru", href: "/cs/sluzby/vyvoj-webovych-aplikaci-na-miru/" },
+      { label: "Jak nacenit webovou aplikaci", href: "/cs/pruvodce/jak-nacenit-webovou-aplikaci/" },
+      { label: "Probrat rozsah první etapy", href: "/cs/kontakt/" },
+    ],
   }),
   advancedGuide({
     translationKey: "guide-how-to-stabilize-a-slow-business-app",
