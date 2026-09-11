@@ -1,3 +1,4 @@
+import { isNoindexedByPolicy } from "../src/content/indexation";
 import { getAllPages } from "../src/content/registry";
 import { buildPagePath } from "../src/lib/routing";
 
@@ -187,6 +188,24 @@ const nonIndexableTargetReasons = new Map<string, string>([
     "Canonical path normalization must still reach the intentional noindex English thank-you page.",
   ],
 ]);
+
+// Pages withdrawn by the central indexation policy still need their redirects:
+// a legacy or non-slash URL must resolve in one hop whether or not the target is
+// indexed. The justification is the policy itself, so each such target is seeded
+// here instead of needing a hand-written entry above. Explicit entries win.
+const policyNoindexReason =
+  "Withdrawn from the index by the central indexation policy (src/content/indexation.ts); the route stays reachable and still needs a one-hop redirect.";
+
+for (const page of getAllPages()) {
+  if (!isNoindexedByPolicy(page)) {
+    continue;
+  }
+
+  const path = buildPagePath(page);
+  if (!nonIndexableTargetReasons.has(path)) {
+    nonIndexableTargetReasons.set(path, policyNoindexReason);
+  }
+}
 
 function targetOptions(target: string, indexable: boolean): ExactRuleOptions {
   if (indexable) {
@@ -520,6 +539,32 @@ const fileLikeLegacyRules: ExactSeoRedirectRule[] = [
   ),
 ];
 
+// Legacy and content-merge rules were written when their English targets were
+// still indexed. The indexation policy withdrew those targets, but the rules must
+// keep resolving in one hop, so the policy grants them the exception centrally
+// rather than requiring 36 hand-edited rule definitions. Rules that already carry
+// their own justification are left untouched.
+function allowPolicyNoindexTargets(
+  rules: readonly SeoRedirectRule[],
+): readonly SeoRedirectRule[] {
+  return rules.map((rule) => {
+    if (rule.kind !== "exact" || rule.allowNonIndexableTarget) {
+      return rule;
+    }
+
+    const reason = nonIndexableTargetReasons.get(rule.target);
+    if (!reason || reason !== policyNoindexReason) {
+      return rule;
+    }
+
+    return {
+      ...rule,
+      allowNonIndexableTarget: true,
+      nonIndexableTargetReason: reason,
+    };
+  });
+}
+
 export const seoRedirectManifest: SeoRedirectManifest = {
   version: 1,
   canonicalOrigin,
@@ -528,14 +573,14 @@ export const seoRedirectManifest: SeoRedirectManifest = {
   htmlTrailingSlash: true,
   defaultStatus: 308,
   defaultQueryPolicy: "preserve",
-  rules: [
+  rules: allowPolicyNoindexTargets([
     ...rootRules,
     ...activeRouteCanonicalizationRules,
     ...legacyCzRules,
     ...historicalHtmlRules,
     ...mergedInquiryThankYouRules,
     ...fileLikeLegacyRules,
-  ],
+  ]),
 };
 
 export function expandSeoRedirectRules(

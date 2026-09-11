@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "canonicalOrigin": "https://www.halatao.cz",
-  "generatedRuleCount": 707,
+  "generatedRuleCount": 727,
   "rules": {
     "/": {
       "target": "/cs/",
@@ -465,6 +465,30 @@
       "query": "preserve",
       "category": "canonicalization"
     },
+    "/cs/pripadovky/ai-aplikace-pro-pripravu-nabidek": {
+      "target": "/cs/pripadovky/ai-aplikace-pro-pripravu-nabidek/",
+      "status": 308,
+      "query": "preserve",
+      "category": "canonicalization"
+    },
+    "/cs/pripadovky/ai-aplikace-pro-pripravu-nabidek/index.html": {
+      "target": "/cs/pripadovky/ai-aplikace-pro-pripravu-nabidek/",
+      "status": 308,
+      "query": "preserve",
+      "category": "canonicalization"
+    },
+    "/cs/pripadovky/crm-pro-realitniho-maklere": {
+      "target": "/cs/pripadovky/crm-pro-realitniho-maklere/",
+      "status": 308,
+      "query": "preserve",
+      "category": "canonicalization"
+    },
+    "/cs/pripadovky/crm-pro-realitniho-maklere/index.html": {
+      "target": "/cs/pripadovky/crm-pro-realitniho-maklere/",
+      "status": 308,
+      "query": "preserve",
+      "category": "canonicalization"
+    },
     "/cs/pripadovky/index.html": {
       "target": "/cs/pripadovky/",
       "status": 308,
@@ -521,6 +545,18 @@
     },
     "/cs/pripadovky/prevzeti-existujici-aplikace/index.html": {
       "target": "/cs/pripadovky/prevzeti-existujici-aplikace/",
+      "status": 308,
+      "query": "preserve",
+      "category": "canonicalization"
+    },
+    "/cs/pripadovky/publikacni-platforma-pro-dva-magaziny": {
+      "target": "/cs/pripadovky/publikacni-platforma-pro-dva-magaziny/",
+      "status": 308,
+      "query": "preserve",
+      "category": "canonicalization"
+    },
+    "/cs/pripadovky/publikacni-platforma-pro-dva-magaziny/index.html": {
+      "target": "/cs/pripadovky/publikacni-platforma-pro-dva-magaziny/",
       "status": 308,
       "query": "preserve",
       "category": "canonicalization"
@@ -1019,6 +1055,18 @@
     },
     "/cs/pruvodce/kdy-se-vyplati-automatizace-procesu/index.html": {
       "target": "/cs/pruvodce/kdy-se-vyplati-automatizace-procesu/",
+      "status": 308,
+      "query": "preserve",
+      "category": "canonicalization"
+    },
+    "/cs/pruvodce/kolik-stoji-firemni-web": {
+      "target": "/cs/pruvodce/kolik-stoji-firemni-web/",
+      "status": 308,
+      "query": "preserve",
+      "category": "canonicalization"
+    },
+    "/cs/pruvodce/kolik-stoji-firemni-web/index.html": {
+      "target": "/cs/pruvodce/kolik-stoji-firemni-web/",
       "status": 308,
       "query": "preserve",
       "category": "canonicalization"
@@ -1875,6 +1923,42 @@
       "query": "preserve",
       "category": "legacy"
     },
+    "/cz/pripadovky/ai-aplikace-pro-pripravu-nabidek": {
+      "target": "/cs/pripadovky/ai-aplikace-pro-pripravu-nabidek/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pripadovky/ai-aplikace-pro-pripravu-nabidek/": {
+      "target": "/cs/pripadovky/ai-aplikace-pro-pripravu-nabidek/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pripadovky/ai-aplikace-pro-pripravu-nabidek/index.html": {
+      "target": "/cs/pripadovky/ai-aplikace-pro-pripravu-nabidek/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pripadovky/crm-pro-realitniho-maklere": {
+      "target": "/cs/pripadovky/crm-pro-realitniho-maklere/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pripadovky/crm-pro-realitniho-maklere/": {
+      "target": "/cs/pripadovky/crm-pro-realitniho-maklere/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pripadovky/crm-pro-realitniho-maklere/index.html": {
+      "target": "/cs/pripadovky/crm-pro-realitniho-maklere/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
     "/cz/pripadovky/index.html": {
       "target": "/cs/pripadovky/",
       "status": 308,
@@ -1931,6 +2015,24 @@
     },
     "/cz/pripadovky/prevzeti-existujici-aplikace/index.html": {
       "target": "/cs/pripadovky/prevzeti-existujici-aplikace/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pripadovky/publikacni-platforma-pro-dva-magaziny": {
+      "target": "/cs/pripadovky/publikacni-platforma-pro-dva-magaziny/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pripadovky/publikacni-platforma-pro-dva-magaziny/": {
+      "target": "/cs/pripadovky/publikacni-platforma-pro-dva-magaziny/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pripadovky/publikacni-platforma-pro-dva-magaziny/index.html": {
+      "target": "/cs/pripadovky/publikacni-platforma-pro-dva-magaziny/",
       "status": 308,
       "query": "preserve",
       "category": "legacy"
@@ -2489,6 +2591,24 @@
     },
     "/cz/pruvodce/kdy-se-vyplati-automatizace-procesu/index.html": {
       "target": "/cs/pruvodce/kdy-se-vyplati-automatizace-procesu/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pruvodce/kolik-stoji-firemni-web": {
+      "target": "/cs/pruvodce/kolik-stoji-firemni-web/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pruvodce/kolik-stoji-firemni-web/": {
+      "target": "/cs/pruvodce/kolik-stoji-firemni-web/",
+      "status": 308,
+      "query": "preserve",
+      "category": "legacy"
+    },
+    "/cz/pruvodce/kolik-stoji-firemni-web/index.html": {
+      "target": "/cs/pruvodce/kolik-stoji-firemni-web/",
       "status": 308,
       "query": "preserve",
       "category": "legacy"

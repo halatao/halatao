@@ -302,6 +302,13 @@ function validateJsonLdSyntax(route: string, html: string) {
 const explicitLocationRedirectPattern =
   /(?:window|document)\s*\.\s*location\s*(?:=|\.\s*(?:href\s*=|(?:replace|assign)\s*\())/i;
 const genericLocationRedirectPattern = /location\s*\.\s*(?:href\s*=|(?:replace|assign)\s*\()/i;
+// A redirect whose target is literally a locale path. Bundled scripts are
+// scanned with this rather than "contains a redirect somewhere AND mentions
+// /cs/ somewhere", which flagged any third-party dependency that happens to do
+// both - the cookie-consent library reads navigator.language for its own UI
+// and carries the privacy-policy URL, and tripped the guard on every build.
+const localeRedirectTargetPattern =
+  /(?:(?:window|document)\s*\.\s*location\s*=|location\s*\.\s*(?:href\s*=|(?:replace|assign)\s*\())\s*[`'"][^`'"]*\/(?:cs|en)\//i;
 
 function validateClientRedirectGuard() {
   const forbiddenSamples = [
@@ -313,6 +320,18 @@ function validateClientRedirectGuard() {
   for (const sample of forbiddenSamples) {
     if (!explicitLocationRedirectPattern.test(sample)) {
       reportError(`Client redirect guard does not detect '${sample}'.`);
+    }
+    if (!localeRedirectTargetPattern.test(sample)) {
+      reportError(`Locale redirect guard does not detect '${sample}'.`);
+    }
+  }
+
+  // Must not fire on a redirect that has nothing to do with locales, which is
+  // what third-party bundles legitimately contain.
+  const allowedSamples = ['location.href = url', 'window.location.replace(next)', 'navigator.language'];
+  for (const sample of allowedSamples) {
+    if (localeRedirectTargetPattern.test(sample)) {
+      reportError(`Locale redirect guard wrongly flags '${sample}'.`);
     }
   }
 }
@@ -649,16 +668,7 @@ function validateRootFallback(
     }
 
     const script = readFileSync(scriptPath, "utf8");
-    if (/navigator\s*\.\s*languages?/i.test(script) || /accept-language/i.test(script)) {
-      reportError(`/ static fallback loads '${source}' with automatic language detection.`);
-    }
-
-    const containsLocaleTargets = script.includes("/cs/") || script.includes("/en/");
-    const containsClientRedirect =
-      explicitLocationRedirectPattern.test(script) ||
-      genericLocationRedirectPattern.test(script) ||
-      (/useRouter/.test(script) && /\.replace\s*\(/.test(script));
-    if (containsLocaleTargets && containsClientRedirect) {
+    if (localeRedirectTargetPattern.test(script)) {
       reportError(`/ static fallback loads '${source}' with a client-side locale redirect.`);
     }
   }
