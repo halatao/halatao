@@ -140,6 +140,25 @@ export interface ContentPage {
   cta: PageCta;
   seo: SeoFields;
   schema: JsonLdConfig;
+  /**
+   * Short label pair used by section hubs and by outward-facing shares.
+   * Falls back to breadcrumbLabel + description when absent.
+   */
+  card?: { title: string; lead: string };
+  /** Named capabilities of a delivered system, rendered as cards. */
+  capabilities?: {
+    title: string;
+    lead?: string;
+    items: ReadonlyArray<{ title: string; text: string }>;
+  };
+  /** Factual summary of a delivered project: type, role, stack, status. */
+  projectFacts?: ReadonlyArray<{ label: string; value: string }>;
+  /** Screenshots of the delivered system, rendered as a dedicated showcase band. */
+  showcase?: {
+    title: string;
+    lead?: string;
+    items: ReadonlyArray<{ image: string; alt: string; caption: string }>;
+  };
   indexable: boolean;
   follow?: boolean;
   note?: string;

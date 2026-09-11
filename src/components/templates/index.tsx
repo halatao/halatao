@@ -57,7 +57,7 @@ const featuredProjects = {
       name: "RealioCRM",
       type: "vlastní produkt · CRM systém",
       description: "CRM systém pro práci s kontakty, nemovitostmi a obchodními případy.",
-      href: "https://crm.halatao.cz/",
+      href: "/cs/pripadovky/crm-pro-realitniho-maklere/",
       image: "/work/realio-crm.png",
     },
     {
@@ -223,7 +223,10 @@ const serviceHubLogoProjects = [
   { name: "Pohoda XML", href: "https://pohoda.halatao.cz/" },
 ] as const;
 
-const serviceVisuals: Partial<Record<string, { image: string; href: string; name: string }>> = {
+// csHref points Czech service pages at the internal case study instead of the
+// noindexed live demo; the demo stays the destination in English, where no
+// case study exists. See src/content/pages/stage2/case-studies.ts.
+const serviceVisuals: Partial<Record<string, { image: string; href: string; name: string; csHref?: string }>> = {
   "service-company-websites": {
     image: "/work/viditelny-makler.png",
     href: "https://www.viditelnymakler.cz/",
@@ -232,6 +235,7 @@ const serviceVisuals: Partial<Record<string, { image: string; href: string; name
   "service-custom-web-app-development": {
     image: "/work/realio-crm.png",
     href: "https://crm.halatao.cz/",
+    csHref: "/cs/pripadovky/crm-pro-realitniho-maklere/",
     name: "RealioCRM",
   },
   "service-existing-app-takeover": {
@@ -242,6 +246,7 @@ const serviceVisuals: Partial<Record<string, { image: string; href: string; name
   "service-internal-tools-development": {
     image: "/work/realio-crm.png",
     href: "https://crm.halatao.cz/",
+    csHref: "/cs/pripadovky/crm-pro-realitniho-maklere/",
     name: "RealioCRM",
   },
   "service-automations-and-integrations": {
@@ -252,6 +257,7 @@ const serviceVisuals: Partial<Record<string, { image: string; href: string; name
   "service-sales-and-job-tracking-system": {
     image: "/work/realio-crm.png",
     href: "https://crm.halatao.cz/",
+    csHref: "/cs/pripadovky/crm-pro-realitniho-maklere/",
     name: "RealioCRM",
   },
 };
@@ -265,6 +271,10 @@ const staticImageDimensions: Record<string, { width: number; height: number }> =
   "/work/novinex.png": { width: 1265, height: 712 },
   "/work/odhad123.png": { width: 1250, height: 703 },
   "/work/pohoda-isdoc.png": { width: 1280, height: 720 },
+  "/work/pripravim-aplikace.webp": { width: 1440, height: 770 },
+  "/work/pripravim-fasada.webp": { width: 600, height: 400 },
+  "/work/pripravim-vizualizace.webp": { width: 1176, height: 970 },
+  "/work/pripravim-pred-po.webp": { width: 1536, height: 1024 },
   "/work/prodat-byt.png": { width: 1265, height: 712 },
   "/work/realio-crm-jobs.png": { width: 1280, height: 720 },
   "/work/realio-crm.png": { width: 1280, height: 720 },
@@ -871,7 +881,7 @@ function ServiceHubTemplate({ page }: TemplateProps) {
             </div>
             <div className="service-hub-project-grid">
               {projects.map((project) => (
-                <a className="service-hub-project-card" href={project.href} key={project.name} target="_blank" rel="noreferrer">
+                <a className="service-hub-project-card" href={project.href} key={project.name} {...(project.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
                   <span className="service-hub-project-image"><Image src={project.image} alt={`${project.name} - ${project.type}`} loading="lazy" decoding="async" {...getStaticImageDimensions(project.image)} /></span>
                   <span className="service-hub-project-copy"><strong>{project.name}</strong><span>{project.type}</span></span>
                 </a>
@@ -1000,6 +1010,7 @@ function ServiceDirectBlock({ page }: TemplateProps) {
 
 function ServiceDetailHero({ page }: TemplateProps) {
   const visual = serviceVisuals[page.translationKey];
+  const visualHref = page.locale === "cs" ? visual?.csHref ?? visual?.href : visual?.href;
   const primaryHref = resolvePrimaryActionHref(page);
 
   return (
@@ -1028,7 +1039,7 @@ function ServiceDetailHero({ page }: TemplateProps) {
             </div>
           </div>
           {visual ? (
-            <a className="service-detail-hero-visual" href={visual.href} target="_blank" rel="noreferrer">
+            <a className="service-detail-hero-visual" href={visualHref} {...(visualHref?.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
               <Image src={visual.image} alt={`${visual.name} - ukázka realizace`} loading="eager" decoding="async" fetchPriority="high" {...getStaticImageDimensions(visual.image)} />
               <span>
                 <small>{page.locale === "cs" ? "Ukázka realizace" : "Delivered example"}</small>
@@ -1482,7 +1493,7 @@ function ServiceDetailProjects({ page, section }: TemplateProps & { section?: Pa
         </div>
         <div className="service-detail-project-grid">
           {projects.map((project) => (
-            <a className="service-detail-project-card" href={project.href} key={project.name} target="_blank" rel="noreferrer">
+            <a className="service-detail-project-card" href={project.href} key={project.name} {...(project.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
               <span className="service-detail-project-image"><Image src={project.image} alt={`${project.name} - ${project.type}`} loading="lazy" decoding="async" {...getStaticImageDimensions(project.image)} /></span>
               <span className="service-detail-project-copy">
                 <strong>{project.name}</strong>
@@ -1497,12 +1508,225 @@ function ServiceDetailProjects({ page, section }: TemplateProps & { section?: Pa
   );
 }
 
+function CaseStudyFacts({ page }: TemplateProps) {
+  const facts = page.projectFacts;
+  if (!facts?.length) return null;
+
+  return (
+    <section className="case-study-facts">
+      <div className="band-shell">
+        <dl className="case-study-facts-grid">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function CaseStudyHubTemplate({ page }: TemplateProps) {
+  // Cards that can show real work lead; the anonymised scenarios follow.
+  const children = [...getSectionChildren(page)].sort((left, right) => {
+    const leftShot = left.showcase?.items.length ? 0 : 1;
+    const rightShot = right.showcase?.items.length ? 0 : 1;
+    return leftShot - rightShot;
+  });
+  const [intro, ...restSections] = page.sections;
+
+  return (
+    <BaseStack className="page-stack-generic page-type-hub page-type-case-study-hub">
+      <PageLead page={page} tone="hub" supportingCopy={page.intro} />
+
+      <section className="case-study-hub-grid-section">
+        <div className="band-shell">
+          <div className="case-study-hub-grid">
+            {children.map((child) => {
+              const shot = child.showcase?.items[0];
+              return (
+                <Link className="case-study-hub-card" href={buildPagePath(child)} key={child.id}>
+                  <span className="case-study-hub-visual">
+                    {shot ? (
+                      <Image
+                        src={shot.image}
+                        alt={shot.alt}
+                        loading="lazy"
+                        decoding="async"
+                        {...getStaticImageDimensions(shot.image)}
+                      />
+                    ) : (
+                      <span className="case-study-hub-placeholder">
+                        {page.locale === "cs" ? "Anonymizovaný scénář" : "Anonymised scenario"}
+                      </span>
+                    )}
+                  </span>
+                  <span className="case-study-hub-copy">
+                    <strong>{child.card?.title ?? child.breadcrumbLabel}</strong>
+                    <span>{child.card?.lead ?? child.description}</span>
+                    <em>{page.locale === "cs" ? "Otevřít případovku" : "Open case study"}{arrow("case-study-hub-arrow")}</em>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {intro ? (
+        <section className="case-study-band case-study-band-soft">
+          <div className="band-shell">
+            <div className="service-detail-section-heading">
+              <h2>{intro.title}</h2>
+              {intro.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+            {intro.bullets?.length ? (
+              <ul className="case-study-point-list">
+                {intro.bullets.map((item) => <li key={item}><span>{item}</span></li>)}
+              </ul>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      <FAQBlock page={page} />
+      <ServiceDetailCTA page={page} />
+      {restSections.length ? null : null}
+    </BaseStack>
+  );
+}
+
+function CaseStudyHero({ page }: TemplateProps) {
+  const lead = page.showcase?.items[0];
+  const primaryHref = resolvePrimaryActionHref(page);
+
+  return (
+    <section className="service-detail-hero case-study-hero">
+      <div className="band-shell">
+        <Breadcrumbs page={page} />
+        <div className={`service-detail-hero-layout${lead ? "" : " service-detail-hero-layout-single"}`}>
+          <div className="service-detail-hero-copy">
+            <p className="eyebrow">{page.hero.eyebrow}</p>
+            <h1>{page.hero.title}</h1>
+            <p className="service-detail-hero-lead">{page.hero.subtitle}</p>
+            <div className="hero-actions">
+              <Link
+                className="button button-primary"
+                data-analytics-event={resolveCtaEvent(page)}
+                data-analytics-location="hero"
+                href={normalizeInternalHref(primaryHref)}
+              >
+                {page.hero.primaryCta.label}
+              </Link>
+              {page.hero.secondaryCta ? (
+                <Link className="button button-secondary" href={normalizeInternalHref(page.hero.secondaryCta.href)}>
+                  {page.hero.secondaryCta.label}
+                </Link>
+              ) : null}
+            </div>
+          </div>
+          {lead ? (
+            <span className="case-study-hero-visual">
+              <Image src={lead.image} alt={lead.alt} loading="eager" decoding="async" fetchPriority="high" {...getStaticImageDimensions(lead.image)} />
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CaseStudyBand({ section, tone }: { section: PageSection; tone?: "soft" | "accent" }) {
+  return (
+    <section className={`case-study-band${tone ? ` case-study-band-${tone}` : ""}`}>
+      <div className="band-shell">
+        <div className="service-detail-section-heading">
+          <h2>{section.title}</h2>
+          {section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+        {section.bullets?.length ? (
+          <ul className={tone === "accent" ? "case-study-outcome-list" : "case-study-point-list"}>
+            {section.bullets.map((item) => (
+              <li key={item}>
+                {tone === "accent" ? check("case-study-check") : null}
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+function CaseStudyCapabilities({ page }: TemplateProps) {
+  const caps = page.capabilities;
+  if (!caps?.items.length) return null;
+
+  return (
+    <section className="case-study-band case-study-band-soft">
+      <div className="band-shell">
+        <div className="service-detail-section-heading">
+          <h2>{caps.title}</h2>
+          {caps.lead ? <p>{caps.lead}</p> : null}
+        </div>
+        <div className="case-study-capability-grid">
+          {caps.items.map((item) => (
+            <article className="case-study-capability" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CaseStudyShowcase({ page }: TemplateProps) {
+  const showcase = page.showcase;
+  if (!showcase?.items.length) return null;
+
+  return (
+    <section className="case-study-showcase-section">
+      <div className="band-shell">
+        <div className="service-detail-section-heading">
+          <h2>{showcase.title}</h2>
+          {showcase.lead ? <p>{showcase.lead}</p> : null}
+        </div>
+        <div className="case-study-showcase-grid" data-count={showcase.items.length}>
+          {showcase.items.map((item) => (
+            <figure className="case-study-showcase-item" key={item.image}>
+              <span className="case-study-showcase-frame">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  {...getStaticImageDimensions(item.image)}
+                />
+              </span>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ServiceDetailFit({ page }: TemplateProps) {
   return (
     <section className="service-detail-fit-section">
       <div className="band-shell">
         <div className="service-detail-section-heading">
-          <h2>{page.locale === "cs" ? "Dává tato služba smysl pro vaši situaci?" : "Does this service fit your situation?"}</h2>
+          <h2>
+            {page.pageType === "case_study"
+              ? (page.locale === "cs" ? "Kdy dává podobný projekt smysl" : "When a similar project makes sense")
+              : (page.locale === "cs" ? "Dává tato služba smysl pro vaši situaci?" : "Does this service fit your situation?")}
+          </h2>
           <p>{page.locale === "cs" ? "Rozhodující není velikost firmy, ale konkrétní problém, očekávaný výsledek a rozumně vymezený rozsah." : "The deciding factors are the problem, expected outcome and a clearly bounded scope rather than company size."}</p>
         </div>
         <div className="service-detail-fit-grid">
@@ -1682,7 +1906,7 @@ function CzechHomeTemplateBody({ page }: TemplateProps) {
           </div>
           <div className="home-project-grid">
             {projects.map((project) => (
-              <a className="home-project-card" href={project.href} key={project.name} target="_blank" rel="noreferrer">
+              <a className="home-project-card" href={project.href} key={project.name} {...(project.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
                 <span className="home-project-image">
                   <Image src={project.image} alt={`${project.name} - ${project.type}`} loading="lazy" decoding="async" {...getStaticImageDimensions(project.image)} />
                 </span>
@@ -2029,11 +2253,12 @@ function HomeTemplateBody({ page }: TemplateProps) {
   );
 }
 
-function GenericTemplate({ page, tone = "default" }: TemplateProps & { tone?: string }) {
+function GenericTemplate({ page, tone = "default", beforeSections }: TemplateProps & { tone?: string; beforeSections?: ReactNode }) {
   return (
     <BaseStack className={`page-stack-generic page-type-${page.pageType}`}>
       <PageLead page={page} tone={tone} />
       <PageIntroduction page={page} />
+      {beforeSections ?? null}
       {page.pageType !== "home" ? (
         <section className="band-section">
           <div className="band-shell">
@@ -2062,6 +2287,10 @@ export function HubTemplate({ page }: TemplateProps) {
     return <ServiceHubTemplate page={page} />;
   }
 
+  if (page.translationKey === "hub-case-studies") {
+    return <CaseStudyHubTemplate page={page} />;
+  }
+
   const children = getSectionChildren(page);
   return (
     <BaseStack className="page-stack-generic page-type-hub">
@@ -2075,7 +2304,7 @@ export function HubTemplate({ page }: TemplateProps) {
         <div className="band-shell">
           <div className="content-card related-section">
             <h2>{page.locale === "cs" ? "Všechny důležité stránky v této sekci" : "All important pages in this section"}</h2>
-            <div className="link-grid">{children.map((c) => <Link className="link-card" href={buildPagePath(c)} key={c.id}><strong>{c.breadcrumbLabel}</strong><span>{c.description}</span></Link>)}</div>
+            <div className="link-grid">{children.map((c) => <Link className="link-card" href={buildPagePath(c)} key={c.id}><strong>{c.card?.title ?? c.breadcrumbLabel}</strong><span>{c.card?.lead ?? c.description}</span></Link>)}</div>
           </div>
         </div>
       </section>
@@ -2093,7 +2322,28 @@ export function ServiceTemplate({ page }: TemplateProps) {
 export function ProblemTemplate({ page }: TemplateProps) { return <GenericTemplate page={page} tone="problem" />; }
 export function ComparisonTemplate({ page }: TemplateProps) { return <GenericTemplate page={page} tone="comparison" />; }
 export function UseCaseTemplate({ page }: TemplateProps) { return <GenericTemplate page={page} tone="use-case" />; }
-export function CaseStudyTemplate({ page }: TemplateProps) { return <GenericTemplate page={page} tone="case-study" />; }
+export function CaseStudyTemplate({ page }: TemplateProps) {
+  const [situation, ...rest] = page.sections;
+  const outcome = rest.length ? rest[rest.length - 1] : undefined;
+  const middle = rest.slice(0, Math.max(0, rest.length - 1));
+
+  return (
+    <BaseStack className="page-stack-generic page-type-case_study">
+      <CaseStudyHero page={page} />
+      <CaseStudyFacts page={page} />
+      {situation ? <CaseStudyBand section={situation} /> : null}
+      <CaseStudyCapabilities page={page} />
+      {middle.map((section, index) => (
+        <CaseStudyBand key={section.title} section={section} tone={index % 2 === 0 ? "soft" : undefined} />
+      ))}
+      <CaseStudyShowcase page={page} />
+      {outcome ? <CaseStudyBand section={outcome} tone="accent" /> : null}
+      <FAQBlock page={page} />
+      <ServiceDetailLinks page={page} />
+      <ServiceDetailCTA page={page} />
+    </BaseStack>
+  );
+}
 
 export function ReferenceTemplate({ page }: TemplateProps) {
   const projects = featuredProjects[page.locale];
@@ -2107,7 +2357,7 @@ export function ReferenceTemplate({ page }: TemplateProps) {
   const renderProjectGrid = (items: ReadonlyArray<(typeof projects)[number]>) => (
     <div className="home-project-grid reference-project-grid">
       {items.map((project) => (
-        <a className="home-project-card" href={project.href} key={project.name} target="_blank" rel="noreferrer">
+        <a className="home-project-card" href={project.href} key={project.name} {...(project.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
           <span className="home-project-image">
             <Image src={project.image} alt={`${project.name} - ${project.type}`} loading="lazy" decoding="async" {...getStaticImageDimensions(project.image)} />
           </span>
