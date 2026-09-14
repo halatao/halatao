@@ -30,7 +30,7 @@ jobs:
       - name: Generated redirects must be committed
         run: git diff --exit-code -- worker/generated/redirects.json
       - run: npm run validate:worker-redirects
-      - run: npm run test:worker
+      - run: npm test
       - run: npm run lint
       - run: npm run build
       - run: npm run validate:seo
