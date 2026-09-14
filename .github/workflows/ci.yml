@@ -1,0 +1,39 @@
+name: CI
+
+# Nasazení dělá Cloudflare Workers Builds přes napojení na Git.
+# Tenhle workflow jen validuje – nenasazuje.
+# Viz docs/CLOUDFLARE_EDGE_DEPLOYMENT.md.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:content
+      - run: npm run validate:redirects
+      - run: npm run generate:worker-redirects
+      - name: Generated redirects must be committed
+        run: git diff --exit-code -- worker/generated/redirects.json
+      - run: npm run validate:worker-redirects
+      - run: npm run test:worker
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run validate:seo
+      - run: npm run validate:worker-assets
+      - run: npm run build:worker
+      - run: npx tsc --noEmit
