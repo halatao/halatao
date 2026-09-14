@@ -163,9 +163,19 @@ npm run validate:worker-assets
 npx wrangler deploy --config wrangler.jsonc
 ```
 
-Alternativně lze ručně spustit `.github/workflows/cloudflare-worker.yml` s
-potvrzením `DEPLOY_PRODUCTION` a schválením environmentu
-`cloudflare-production`. Workflow nejprve provede celý build a validace.
+Ruční deploy je ale jen záloha. Běžně nasazuje **Cloudflare Workers Builds**:
+GitHub App `cloudflare-workers-and-pages` je napojený na repozitář a při pushi
+do `main` spustí build i deploy sám. Na commitu to jde ověřit jako check run
+`Workers Builds: halatao`.
+
+GitHub Actions (`.github/workflows/ci.yml`) **nenasazují** – pouze validují.
+Dřívější workflow `cloudflare-worker.yml` s potvrzením `DEPLOY_PRODUCTION`
+a environmentem `cloudflare-production` byl odstraněn: nikdy neměl vyplněné
+secrets `CLOUDFLARE_ACCOUNT_ID` a `CLOUDFLARE_API_TOKEN`, takže každý jeho
+deploy job skončil chybou, zatímco Cloudflare mezitím nasadil v pořádku.
+
+Pozor: CI ten Cloudflare deploy **neblokuje**, oba běží paralelně nad stejným
+commitem. Skutečná pojistka je tedy validace na větvi před merge do `main`.
 
 ## Povinný post-deployment retest
 
