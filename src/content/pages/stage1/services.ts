@@ -218,12 +218,41 @@ const servicePageDefinitions: ContentPage[] = [
         listType: "ordered",
       },
       {
+        title: "Web na míru místo šablony",
+        body: [
+          "Šablona nebo web z online stavebnice je nejrychlejší cesta ke spuštění, ale platíte za ni tím, že se obsah ohýbá do cizí struktury. Web na míru jde opačně: nejdřív se určí, co má návštěvník pochopit a udělat, a struktura vzniká podle toho.",
+          "V praxi se to projeví hlavně tam, kde má firma vlastní způsob, jak nabídku vysvětluje: nestandardní členění služeb, parametry produktů, kalkulaci nebo poptávkový formulář, který se ptá na to podstatné.",
+        ],
+        bullets: [
+          "struktura odvozená z nabídky firmy, ne z hotové šablony",
+          "jen ty funkce, které web opravdu potřebuje",
+          "výkon a mobilní zobrazení řešené od začátku, ne dodatečně",
+          "žádné měsíční licence za platformu ani povinné pluginy",
+        ],
+      },
+      {
+        title: "Máte web a potřebujete nový",
+        body: [
+          "Většina firem, které řeší nový web, nezačíná od nuly. Mají starší prezentaci, která přestala odpovídat nabídce, špatně se spravuje nebo se z ní nedá dostat obsah ven.",
+          "V takovém případě začínáme tím, co ze současného webu má smysl zachovat: obsah, adresy stránek s návštěvností a zavedené texty. Adresy se dají přesměrovat, aby se nezahodilo, co web ve vyhledávačích nasbíral.",
+        ],
+        bullets: [
+          "převzetí obsahu ze současného webu",
+          "přesměrování původních adres na nové stránky",
+          "odchod z uzavřené platformy nebo od původního dodavatele",
+          "zachování toho, co ve vyhledávání funguje",
+        ],
+      },
+      {
         title: "Relevantní realizace",
         body: ["Podobný rozsah je vidět na firemních a realitních webech se správou obsahu, nabídek a příchozích poptávek."],
         bullets: ["Kasan & Pelcová", "Prodat-byt.cz", "Viditelný Makléř"],
       },
     ],
     faq: [
+      { question: "Kolik tvorba webových stránek stojí?", answer: "Jednostránkový web začíná na 6 900 Kč, vícestránkový firemní web na 10 900 Kč a katalog nebo web s vlastními funkcemi na 14 900 Kč. Pevnou cenu potvrzuji předem podle konkrétního rozsahu. Z čeho se cena skládá, rozebírá samostatný průvodce." },
+      { question: "Zvládnete předělat web, který už máme?", answer: "Ano, a bývá to častější zadání než web od nuly. Obsah i adresy stránek, které mají návštěvnost, se dají převzít a přesměrovat, takže nepřijdete o to, co web ve vyhledávačích nasbíral." },
+      { question: "Děláte i e-shop?", answer: "Katalog produktů s parametry, variantami a navazující poptávkou ano. E-shop s košíkem, platební bránou a skladovou logikou v základním rozsahu neřeším; u takového zadání dává obvykle smysl hotová e-shopová platforma." },
       { question: "Budeme si moci upravovat obsah?", answer: "Ano. Předem si potvrdíme, které části potřebujete spravovat. Typicky jde o texty, služby, produkty, reference, kontakty nebo články. Editor přizpůsobím konkrétnímu obsahu, aby nebyl zbytečně složitý." },
       { question: "Dodáte i texty a fotografie?", answer: "Potřebuji od vás věcné informace o firmě, službách a zákaznících. Pomohu je uspořádat a upravit pro web. Finální odborné formulace a práva k fotografiím potvrzuje klient; pokud vizuály chybí, lze domluvit jejich přípravu." },
       { question: "Proč web nestavíte na WordPressu?", answer: "Zaměřuji se na weby a aplikace na míru mimo WordPress a jeho pluginový ekosystém. Umožňuje mi to držet pod kontrolou výkon, datovou strukturu a konkrétní funkce bez závislosti na šabloně." },
@@ -231,8 +260,9 @@ const servicePageDefinitions: ContentPage[] = [
       { question: "Kde web poběží?", answer: "Na účtu, nad kterým můžete mít plnou kontrolu, nebo v dohodnutém provozu. Nejste vázaní na moji vlastní uzavřenou platformu a web lze později přesunout." },
       { question: "Jak dlouho realizace trvá?", answer: "Jednodušší web lze obvykle dodat během jednoho až tří týdnů podle rozsahu a dostupnosti podkladů. Katalog, kalkulace nebo nestandardní napojení mohou termín prodloužit." },
     ],
-    related: ["references", "service-custom-web-app-development", "hub-services", "inquiry"],
+    related: ["guide-how-much-does-a-company-website-cost", "references", "location-brno", "location-praha", "service-custom-web-app-development", "hub-services", "inquiry"],
     priorityLinks: [
+      { label: "Kolik firemní web stojí a co cenu určuje", href: "/cs/pruvodce/kolik-stoji-firemni-web/" },
       { label: "Prohlédnout reference", href: "/cs/reference/" },
       { label: "Popsat nový web", href: "/cs/kontakt/" },
     ],

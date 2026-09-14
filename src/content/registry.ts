@@ -21,33 +21,55 @@ import { locationPages } from "@/content/pages/stage3/locations";
 import { technologyPages } from "@/content/pages/stage3/technologies";
 import { toolPages } from "@/content/pages/stage3/tools";
 import { growthToolPages } from "@/content/pages/stage3/tools-growth";
+import { applyIndexationPolicy } from "@/content/indexation";
 import type { ContentPage, Locale, PageType } from "@/content/types";
 import { validateContentPages } from "@/lib/content-validation";
 import { buildLocalizedPath, buildPagePath } from "@/lib/routing";
 
-const allPages = [
-  ...corePages,
-  ...auditPages,
-  ...stage1HubPages,
-  ...servicePages,
-  ...referencePages,
-  ...problemPages,
-  ...growthProblemPages,
-  ...stage2HubPages,
-  ...comparisonPages,
-  ...useCasePages,
-  ...growthUseCasePages,
-  ...caseStudyPages,
-  ...guidePages,
-  ...growthGuidePages,
-  ...demandGuidePages,
-  ...stage3HubPages,
-  ...advancedGuidePages,
-  ...technologyPages,
-  ...toolPages,
-  ...growthToolPages,
-  ...locationPages,
-] satisfies ContentPage[];
+// Each group records the content module it comes from, so the sitemap can emit
+// a <lastmod> derived from that module's real git history rather than the build
+// date. Keys match the module paths in src/content/generated/content-lastmod.json.
+const pageGroups: ReadonlyArray<{ source: string; pages: readonly ContentPage[] }> = [
+  { source: "stage1/core", pages: corePages },
+  { source: "stage1/audit", pages: auditPages },
+  { source: "stage1/hubs", pages: stage1HubPages },
+  { source: "stage1/services", pages: servicePages },
+  { source: "stage1/references", pages: referencePages },
+  { source: "stage1/problems", pages: problemPages },
+  { source: "stage1/problems-growth", pages: growthProblemPages },
+  { source: "stage2/hubs", pages: stage2HubPages },
+  { source: "stage2/comparisons", pages: comparisonPages },
+  { source: "stage2/use-cases", pages: useCasePages },
+  { source: "stage2/use-cases-growth", pages: growthUseCasePages },
+  { source: "stage2/case-studies", pages: caseStudyPages },
+  { source: "stage2/guides", pages: guidePages },
+  { source: "stage2/guides-growth", pages: growthGuidePages },
+  { source: "stage2/guides-demand", pages: demandGuidePages },
+  { source: "stage3/hubs", pages: stage3HubPages },
+  { source: "stage3/advanced-guides", pages: advancedGuidePages },
+  { source: "stage3/technologies", pages: technologyPages },
+  { source: "stage3/tools", pages: toolPages },
+  { source: "stage3/tools-growth", pages: growthToolPages },
+  { source: "stage3/locations", pages: locationPages },
+];
+
+const definedPages = pageGroups.flatMap((group) => [...group.pages]) satisfies ContentPage[];
+
+// Indexation policy is applied centrally so the rule stays in one reviewable
+// place instead of being spread across every content builder.
+const allPages: ContentPage[] = definedPages.map(applyIndexationPolicy);
+
+const sourceModuleByPageId = new Map<string, string>();
+for (const group of pageGroups) {
+  for (const page of group.pages) {
+    sourceModuleByPageId.set(page.id, group.source);
+  }
+}
+
+/** Content module a page is defined in, used to resolve its sitemap lastmod. */
+export function getPageSourceModule(page: ContentPage): string | null {
+  return sourceModuleByPageId.get(page.id) ?? null;
+}
 
 validateContentPages(allPages);
 

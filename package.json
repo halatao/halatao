@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run generate:worker-redirects && next build",
+    "build": "npm run generate:worker-redirects && npm run generate:content-lastmod && next build",
     "start": "next start",
     "lint": "eslint .",
     "generate:worker-redirects": "tsx scripts/generate-worker-redirects.ts",
@@ -16,7 +16,8 @@
     "validate:seo": "tsx scripts/validate-seo.ts",
     "validate:worker-assets": "tsx scripts/validate-worker-assets.ts",
     "validate:worker-redirects": "tsx scripts/validate-worker-redirects.ts",
-    "build:worker": "wrangler deploy --dry-run --config wrangler.jsonc --outdir dist/worker"
+    "build:worker": "wrangler deploy --dry-run --config wrangler.jsonc --outdir dist/worker",
+    "generate:content-lastmod": "tsx scripts/generate-content-lastmod.ts"
   },
   "keywords": [
     "nextjs",

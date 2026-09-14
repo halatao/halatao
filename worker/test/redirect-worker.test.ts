@@ -21,14 +21,14 @@ async function expectRedirect(source: string, expectedTarget: string, status = 3
 }
 
 test("generated artifact exposes the complete categorized redirect manifest", () => {
-  assert.equal(redirectArtifact.generatedRuleCount, 707);
-  assert.equal(Object.keys(rules).length, 707);
+  assert.equal(redirectArtifact.generatedRuleCount, 727);
+  assert.equal(Object.keys(rules).length, 727);
 
   const counts = Object.values(rules).reduce<Record<string, number>>((result, rule) => {
     result[rule.category] = (result[rule.category] ?? 0) + 1;
     return result;
   }, {});
-  assert.deepEqual(counts, { canonicalization: 334, legacy: 331, "content-merge": 42 });
+  assert.deepEqual(counts, { canonicalization: 342, legacy: 343, "content-merge": 42 });
 });
 
 test("every exact manifest source redirects directly and preserves its query", async () => {

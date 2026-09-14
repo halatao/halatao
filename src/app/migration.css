@@ -4437,3 +4437,365 @@ body .service-detail-delivery-map-section + .service-direct-section { border-top
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Case study showcase: screenshots of the delivered system.
+   Leans on the existing service-detail spacing and framing language. */
+body .case-study-showcase-section {
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body .case-study-showcase-grid {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  /* Two fixed columns for the same reason as the capability grid, and so a
+     before/after pair always stays side by side on one row. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  body .case-study-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body .case-study-showcase-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+body .case-study-showcase-frame {
+  /* Fixed aspect so every cell in a row is the same height regardless of the
+     source screenshot's proportions; contain keeps the whole shot visible. */
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+body .case-study-showcase-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body .case-study-showcase-item figcaption {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* ---- Case study layout ---- */
+body .case-study-hero {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+body .case-study-hero-visual {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
+}
+
+body .case-study-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body .case-study-band {
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) 0;
+  border-top: 1px solid #e2e8f0;
+  /* Must be explicit: the document paints no background of its own, so a
+     transparent section shows the browser canvas - black in dark mode. */
+  background: #ffffff;
+}
+
+body .case-study-band-soft {
+  background: #f8fafc;
+}
+
+body .case-study-band-accent {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-top: 0;
+}
+
+body .case-study-band-accent h2 {
+  color: #ffffff;
+}
+
+body .case-study-band-accent p {
+  color: #cbd5e1;
+}
+
+body .case-study-outcome-list {
+  list-style: none;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Statements, not inventory: a single reading-width column, because an odd
+   number of multi-line items in a two-column grid always ends ragged. */
+body .case-study-point-list {
+  list-style: none;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
+  padding: 0;
+  max-width: 54rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+body .case-study-point-list li {
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 2px solid #bfdbfe;
+  line-height: 1.6;
+  color: #334155;
+}
+
+@media (max-width: 640px) {
+  body .case-study-outcome-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body .case-study-outcome-list li {
+  display: grid;
+  grid-template-columns: 1.2rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+body .case-study-check {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2em;
+  color: #4ade80;
+  flex: none;
+}
+
+/* Project facts: the factual summary that replaces a pros/cons block on a
+   case study, where "when not to hire me" has no place.
+   Fixed 4/2/1 columns rather than auto-fit: four items always divide evenly,
+   so no cell is ever orphaned on a row of its own. Dividers come from the
+   1px grid gap showing the container behind, which stays correct however the
+   grid wraps. */
+body .case-study-facts {
+  background: #e2e8f0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body .case-study-facts .band-shell {
+  background: #e2e8f0;
+}
+
+body .case-study-facts-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: #e2e8f0;
+}
+
+body .case-study-facts-grid > div {
+  background: #ffffff;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+body .case-study-facts-grid dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+body .case-study-facts-grid dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  body .case-study-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  body .case-study-facts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Capability cards: four named capabilities with a sentence each, instead of
+   an eight-item bullet list that reads as inventory. */
+body .case-study-capability-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  /* Fixed two columns rather than auto-fit: with four cards auto-fit lands on
+     3+1 at some widths and leaves the last card orphaned on its own row. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  body .case-study-capability-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body .case-study-capability {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+body .case-study-capability h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+body .case-study-capability p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+/* ---- Case study hub: visual cards instead of a text-only link list ---- */
+body .case-study-hub-grid-section {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0 clamp(2.25rem, 4.5vw, 3.5rem);
+  background: #f8fafc;
+}
+
+body .case-study-hub-grid {
+  display: grid;
+  /* Fixed two columns: with an even number of cards this never orphans one
+     on a row of its own, which auto-fit does at some widths. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+body .case-study-hub-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.6rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+body .case-study-hub-card:hover,
+body .case-study-hub-card:focus-visible {
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  transform: translateY(-2px);
+}
+
+body .case-study-hub-visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+body .case-study-hub-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+body .case-study-hub-placeholder {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+body .case-study-hub-copy {
+  padding: 1.1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+body .case-study-hub-copy strong {
+  font-size: 1.02rem;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+body .case-study-hub-copy > span {
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+body .case-study-hub-copy em {
+  margin-top: 0.25rem;
+  font-style: normal;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+body .case-study-hub-arrow {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  body .case-study-hub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
