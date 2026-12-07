@@ -6,8 +6,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { siteConfig } from "@/lib/site";
 
-// (legal) layout načítá jen globals.css; bez migration.css se rozpadne patička.
-import "@/app/migration.css";
 import "./hlaseni-vad.css";
 
 // Servisní stránka pro pověřené pracovníky klienta. Do vyhledávačů ani do
