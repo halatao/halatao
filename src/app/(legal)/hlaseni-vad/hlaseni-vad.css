@@ -1,0 +1,478 @@
+/* /hlaseni-vad/ – servisní formulář. Vychází z tokenů v globals.css. */
+
+.defect-shell {
+  display: grid;
+  gap: 2rem;
+}
+
+.defect-terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.defect-terms > div {
+  padding: 1.25rem 1.5rem;
+}
+
+.defect-terms > div + div {
+  border-left: 1px solid #e2e8f0;
+}
+
+.defect-terms dt {
+  margin-bottom: 0.35rem;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.defect-terms dd {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.defect-terms a {
+  color: #1d4ed8;
+}
+
+.defect-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: 2rem;
+  align-items: start;
+}
+
+.defect-card {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07), 0 10px 24px rgba(15, 23, 42, 0.04);
+}
+
+/* Formulář */
+
+.defect-form {
+  display: grid;
+  gap: 2rem;
+}
+
+.defect-required-note {
+  margin: 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.defect-form fieldset {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.defect-form fieldset + fieldset {
+  padding-top: 2rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.defect-form legend {
+  /* float vyjme legend z rámečku fieldsetu, v gridu se z něj stane běžná položka */
+  float: left;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #0f172a;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.defect-legend-note {
+  margin: -0.85rem 0 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.defect-field {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.defect-field > span {
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.defect-field small {
+  color: #475569;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.defect-field .defect-field-error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.defect-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.defect-form input[type="text"],
+.defect-form input[type="email"],
+.defect-form input[type="tel"],
+.defect-form input[type="datetime-local"],
+.defect-form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.875rem;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  line-height: 1.5;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.defect-form input[type="text"],
+.defect-form input[type="email"],
+.defect-form input[type="tel"],
+.defect-form input[type="datetime-local"] {
+  min-height: 3.25rem;
+  padding: 0.8rem 1rem;
+}
+
+.defect-form textarea {
+  min-height: 8rem;
+  padding: 1rem;
+  resize: vertical;
+}
+
+.defect-form textarea::placeholder,
+.defect-form input::placeholder {
+  color: #94a3b8;
+}
+
+.defect-form input[type="file"] {
+  max-width: 100%;
+  padding: 0.75rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.875rem;
+  background: #f8fafc;
+  color: #334155;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.defect-form input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.defect-form input:focus-visible,
+.defect-form textarea:focus-visible {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+/* Volby (závažnost, náhradní postup) */
+
+.defect-choices {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.defect-choices-severity {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.defect-choices-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.defect-choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.875rem;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.defect-choices-inline .defect-choice {
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+}
+
+.defect-choice:hover {
+  border-color: #94a3b8;
+}
+
+.defect-choice.is-selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.defect-choice:has(input:focus-visible) {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.defect-choice input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.15rem 0 0;
+  accent-color: #2563eb;
+}
+
+.defect-choices-inline .defect-choice input {
+  margin-top: 0;
+}
+
+.defect-choice > span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.defect-choice strong {
+  color: #0f172a;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.defect-choice small {
+  color: #475569;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.defect-choices-severity .defect-choice:first-child.is-selected {
+  border-color: #b91c1c;
+  background: #fef2f2;
+}
+
+.defect-choices-severity .defect-choice:first-child input {
+  accent-color: #b91c1c;
+}
+
+/* Upozornění, chyba, odeslání */
+
+.defect-warning {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #d97706;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.defect-warning strong {
+  color: #78350f;
+}
+
+.defect-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.defect-error a {
+  color: #b91c1c;
+  text-decoration: underline;
+}
+
+.defect-form .button {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+}
+
+.defect-form .button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
+/* Potvrzení */
+
+.defect-result {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.defect-result p {
+  margin: 0;
+  max-width: 40rem;
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.defect-result .defect-result-label {
+  color: #15803d;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.defect-result h2 {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.defect-result h2:focus {
+  outline: none;
+}
+
+.defect-number {
+  color: #0f172a;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.defect-copy {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.defect-copy:hover {
+  border-color: #94a3b8;
+}
+
+.defect-result .defect-result-critical {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #b91c1c;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.defect-result .defect-result-warning {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #d97706;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.defect-result a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Boční panel */
+
+.defect-aside {
+  position: sticky;
+  top: 6rem;
+  display: grid;
+  gap: 1.75rem;
+  padding-top: 0.5rem;
+}
+
+.defect-aside h2 {
+  margin: 0 0 0.75rem;
+  color: #0f172a;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.defect-aside ol {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.defect-aside li,
+.defect-aside p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (max-width: 960px) {
+  .defect-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .defect-aside {
+    position: static;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .defect-terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .defect-terms > div + div {
+    border-top: 1px solid #e2e8f0;
+    border-left: 0;
+  }
+
+  .defect-choices-severity,
+  .defect-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .defect-card {
+    padding: 1.25rem;
+  }
+}
