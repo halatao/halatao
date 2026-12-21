@@ -1,0 +1,644 @@
+{
+  "Main": {
+    "h1": "Weby, aplikace a automatizace, které firmě usnadní práci.",
+    "faq": [
+      {
+        "q": "Má smysl se ozvat, když ještě nemáme hotové zadání?",
+        "a": "Ano. Stačí popsat současnou situaci, kdo bude řešení používat a co má být po dokončení jednodušší. Z toho lze navrhnout další krok a první rozsah."
+      },
+      {
+        "q": "Kolik stojí web nebo aplikace na míru?",
+        "a": "Firemní web začíná od 6 900 Kč, webová aplikace nebo interní systém od 14 900 Kč a automatizace od 9 900 Kč, ceny jsou konečné, nejsem plátce DPH. Konečná cena závisí na rozsahu, a proto ji řeknu předem jako pevnou cenu za první celek. Podrobněji to rozebírám v průvodcích Kolik stojí webové stránky a Kolik stojí webová aplikace ."
+      },
+      {
+        "q": "Dodáváte projekt opravdu sám?",
+        "a": "U menších a středních projektů obvykle ano, od návrhu přes vývoj až po nasazení. Pokud rozsah vyžaduje více kapacity nebo specializaci, domluvíme složení malého týmu předem."
+      },
+      {
+        "q": "Pracujete i na existujících aplikacích?",
+        "a": "Ano. Mohu aplikaci převzít, zmapovat její rizika, stabilizovat kritická místa a navázat dalším vývojem bez automatického tlaku na celkový přepis. Více o převzetí aplikace →"
+      },
+      {
+        "q": "Používáte při vývoji AI?",
+        "a": "Ano, jako nástroj pro analýzu, implementaci a kontrolu variant. Nic z toho, co AI navrhne, nepřebírám bez kontroly. Každou změnu ověřuji proti zadání, testům a fungování zbytku aplikace."
+      },
+      {
+        "q": "Budeme závislí na vašem hostingu nebo systému?",
+        "a": "Ne. Řešení stavím tak, aby patřilo celé vám, běželo na vašich účtech a šlo kdykoli předat jinému dodavateli."
+      }
+    ]
+  },
+  "O-mne": {
+    "h1": "Ondřej Halata",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "O mně",
+        "path": "/o-mne/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kde působíte a jezdíte za klienty osobně?",
+        "a": "Sídlím v Ostravě. Osobně se potkáme v Ostravě a okolí, s firmami z celé republiky pracuji online."
+      },
+      {
+        "q": "Jak fakturujete?",
+        "a": "Jako OSVČ, IČO 21727236. Cenu prvního celku řeknu předem jako pevnou, ještě než začneme."
+      },
+      {
+        "q": "Pracujete i v týmu jiné firmy?",
+        "a": "Ano. Od roku 2025 se zapojuji do týmů software housů. Navazuji na jejich architekturu a vývojový proces a dělám analýzu, implementaci a testování na existujících .NET aplikacích."
+      },
+      {
+        "q": "Jaké máte vzdělání a praxi?",
+        "a": "Vystudoval jsem bakalářský obor Softwarové systémy na Ostravské univerzitě (2020–2023). Komerčně vyvíjím od roku 2022: C# a WPF v ABB, .NET vývoj e-commerce řešení v ASTRATEX a od roku 2025 na volné noze vlastní i klientské projekty."
+      }
+    ]
+  },
+  "Kontakt": {
+    "h1": "Napište mi, s čím potřebujete pomoct.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Kontakt",
+        "path": "/kontakt/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Mohu napsat i bez detailního zadání?",
+        "a": "Ano. Stačí stručně popsat situaci, co dnes nefunguje a jaký výsledek očekáváte. Pokud bude potřeba, doptám se na detaily."
+      },
+      {
+        "q": "Řešíte i urgentní převzetí nebo stabilizaci?",
+        "a": "Ano. I když hoří, začínám krátkým zjištěním stavu, rizik a priorit, abych zásahem nezhoršil to, co ještě funguje. Hned potom navrhnu první krok."
+      },
+      {
+        "q": "Je možné domluvit rovnou termín hovoru?",
+        "a": "Ano, přes tlačítko Naplánovat úvodní schůzku na této stránce. Pokud chcete, pošlete mi předem stručný kontext, ať se na hovor připravím."
+      },
+      {
+        "q": "Co když se ukáže, že spolupráce nedává smysl?",
+        "a": "Řeknu to rovnou a nebudu proces zbytečně natahovat."
+      }
+    ]
+  },
+  "Reference": {
+    "h1": "Reference",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Reference",
+        "path": "/reference/"
+      }
+    ]
+  },
+  "Reference-realio": {
+    "h1": "CRM postavené kolem nemovitosti a obchodního případu.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Reference",
+        "path": "/reference/"
+      },
+      {
+        "name": "Realio CRM",
+        "path": "/reference/realio/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kolik stojí CRM na míru?",
+        "a": "Od 19 900 Kč za standardní webovou aplikaci. Konečná cena se odvíjí od rozsahu první etapy, ne od seznamu funkcí: rozumný začátek bývá jeden proces, který systém pokryje celý. Cenu potvrzuji předem."
+      },
+      {
+        "q": "Kdy dává vlastní CRM smysl proti hotovému nástroji?",
+        "a": "Když proces firmy nejde do hotového nástroje vměstnat a lidé jeho omezení obcházejí ručně vedle systému. Pokud hotové řešení sedí, je levnější ho použít."
+      },
+      {
+        "q": "Musí systém vzniknout celý najednou?",
+        "a": "Ne. Realio vznikalo po etapách. První verze pokryla evidenci a obchodní případ, další přidaly dokumenty, finance, notifikace a reporty."
+      },
+      {
+        "q": "Můžu si Realio vyzkoušet?",
+        "a": "Ano, na crm.halatao.cz běží veřejné demo s ukázkovými daty."
+      }
+    ]
+  },
+  "Reference-emamky": {
+    "h1": "Redakční systém, ze kterého běží dva magazíny.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Reference",
+        "path": "/reference/"
+      },
+      {
+        "name": "eMamky a Novinex",
+        "path": "/reference/emamky-a-novinex/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kdy se vyplatí redakční systém na míru místo hotového CMS?",
+        "a": "Když má vzniknout víc než jeden web nebo má obsah vlastní strukturu, kterou šablona neunese. U jednoho webu bez výhledu na další je hotová platforma levnější a rychlejší."
+      },
+      {
+        "q": "Lze platformu použít pro víc než dva weby?",
+        "a": "Ano, na to je stavěná. Sdílí se datový model a logika, ne vzhled: eMamky i Novinex mají vlastní zaměření, kategorie i vizuální linku."
+      },
+      {
+        "q": "Zvládne redakce správu bez vývojáře?",
+        "a": "Ano. Články, kategorie, štítky, média i informační stránky se spravují z redakčního rozhraní. Vývojáře potřebuje až nová funkce."
+      },
+      {
+        "q": "Jakou část jste dodával?",
+        "a": "Technickou realizaci a provoz: datový model, API, veřejný web, redakční rozhraní a nasazení. Redakční obsah a jeho směřování je na klientovi."
+      }
+    ]
+  },
+  "Reference-pripravim": {
+    "h1": "AI uvnitř pracovního postupu, ne vedle něj.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Reference",
+        "path": "/reference/"
+      },
+      {
+        "name": "Připravím.cz",
+        "path": "/reference/pripravim/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kolik stojí vývoj AI aplikace na míru?",
+        "a": "Aplikace tohoto rozsahu začíná od 39 900 Kč. Má víc rolí, integrace, účtování a provozní nároky a stavěla se po etapách několik měsíců. Nacenit jde hned první etapa: jedna cesta od vstupu k výstupu."
+      },
+      {
+        "q": "Musíme mít vlastní model nebo trénovací data?",
+        "a": "Ne. Aplikace používá existující modely přes API. Práce není v modelu, ale v tom, co se kolem něj postaví: kde končí návrh a začíná potvrzený fakt a co se stane při chybě uprostřed generování."
+      },
+      {
+        "q": "Dá se stejný přístup použít mimo reality?",
+        "a": "Ano. Přenositelný je způsob zapojení: jasná hranice mezi návrhem a potvrzeným faktem, předvídatelné účtování a stav, který uživatel vidí v každém kroku."
+      },
+      {
+        "q": "Můžeme začít menším rozsahem?",
+        "a": "Ano, a obvykle to tak dává smysl. První verze Připravím pokryla jednu cestu od podkladů k výstupu, další přidaly vizualizace, video a účtování."
+      }
+    ]
+  },
+  "Sluzby": {
+    "h1": "Služby",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Služby",
+        "path": "/sluzby/"
+      }
+    ]
+  },
+  "Sluzba-systemy": {
+    "h1": "Webová aplikace na míru vašemu způsobu práce.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Služby",
+        "path": "/sluzby/"
+      },
+      {
+        "name": "Webové aplikace a interní systémy",
+        "path": "/sluzby/webove-aplikace-a-systemy/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kolik stojí webová aplikace na míru?",
+        "a": "Menší interní nástroj začíná od 14 900 Kč, standardní webová aplikace od 19 900 Kč a komplexní aplikace od 39 900 Kč. Před zahájením vždy potvrdím funkce, hranice etapy a pevnou cenu."
+      },
+      {
+        "q": "Kdy je lepší hotový nástroj?",
+        "a": "Když pokryje váš postup bez ručního obcházení a nepotřebujete vlastní role ani schvalování. Pak je levnější a rychlejší než vývoj na míru."
+      },
+      {
+        "q": "Používáte při vývoji AI?",
+        "a": "Ano, jako nástroj pro analýzu, implementaci a kontrolu variant. Nic z toho, co AI navrhne, nepřebírám bez kontroly. Každou změnu ověřuji proti zadání, testům a fungování zbytku aplikace."
+      },
+      {
+        "q": "Budeme závislí na vašem hostingu nebo systému?",
+        "a": "Ne. Řešení stavím tak, aby patřilo celé vám, běželo na vašich účtech a šlo kdykoli předat jinému dodavateli."
+      },
+      {
+        "q": "Navážete na aplikaci, kterou už máme?",
+        "a": "Ano. Nový modul nebo další rozvoj existující aplikace začínám krátkou kontrolou toho, jak je aplikace postavená, s jakými daty pracuje a jak běží, abych věděl, na co navazuji. Podrobnosti najdete u služby převzetí aplikace ."
+      }
+    ]
+  },
+  "Sluzba-weby": {
+    "h1": "Firemní web, který vysvětlí nabídku a přivede k poptávce.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Služby",
+        "path": "/sluzby/"
+      },
+      {
+        "name": "Firemní weby a katalogy",
+        "path": "/sluzby/firemni-weby/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kolik tvorba webových stránek stojí?",
+        "a": "Jednostránkový web začíná na 6 900 Kč, vícestránkový firemní web na 10 900 Kč a katalog nebo web s vlastními funkcemi na 14 900 Kč. Pevnou cenu potvrzuji před zahájením podle skutečného rozsahu."
+      },
+      {
+        "q": "Zvládnete předělat web, který už máme?",
+        "a": "Ano, a bývá to častější zadání než web od nuly. Obsah i adresy stránek, které mají návštěvnost, se dají převzít a přesměrovat, takže nepřijdete o to, co web ve vyhledávačích nasbíral."
+      },
+      {
+        "q": "Děláte i e-shop?",
+        "a": "Ne, e-shop s košíkem, platební bránou a skladem nedělám. Umím katalog produktů s parametry a variantami, ze kterého zákazník pošle poptávku."
+      },
+      {
+        "q": "Proč web nestavíte na WordPressu?",
+        "a": "Protože firemní web na WordPressu obvykle stojí na sadě pluginů od různých autorů. Každý je potřeba průběžně aktualizovat, a když se jeden rozbije nebo přestane být podporovaný, může shodit i zbytek webu. Web stavím jako jednu aplikaci bez pluginů, takže tahle údržba odpadá."
+      },
+      {
+        "q": "Jak dlouho realizace trvá?",
+        "a": "Jednodušší web obvykle jeden až tři týdny podle rozsahu a dostupnosti podkladů. Katalog, kalkulace nebo nestandardní napojení termín prodlouží."
+      }
+    ]
+  },
+  "Sluzba-automatizace": {
+    "h1": "Automatizace, která propojí systémy a omezí ruční práci.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Služby",
+        "path": "/sluzby/"
+      },
+      {
+        "name": "Automatizace a propojení systémů",
+        "path": "/sluzby/automatizace/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Je automatizace vhodná i pro menší firmu?",
+        "a": "Ano, pokud se stejný proces opakuje dost často nebo závisí na jednom člověku. Velikost firmy je méně důležitá než četnost, chybovost a dopad konkrétního kroku."
+      },
+      {
+        "q": "Musíme měnit systémy, které už používáme?",
+        "a": "Obvykle ne. Nejdřív prověřím jejich API, exporty a další možnosti napojení. Cílem je využít existující nástroje a doplnit mezi nimi spolehlivou návaznost."
+      },
+      {
+        "q": "Co když API nebo cílový systém vypadne?",
+        "a": "Data se neztratí. Konektor přenos zaloguje, po chvíli ho zkusí znovu a hlídá, aby nevznikly duplicity. Když výpadek trvá déle, dostane upozornění člověk. Jak odolné řešení má být, určíme podle dopadu výpadku."
+      },
+      {
+        "q": "Umíte napojení na POHODU?",
+        "a": "Ano. Mám za sebou import dokladů přes XML i konektor přes mServer. Co ověřit předem, popisuji v průvodci Import do Pohody."
+      },
+      {
+        "q": "Kolik stojí první posouzení?",
+        "a": "Krátký úvodní rozhovor a základní ověření směru jsou zdarma. Samostatná analýza více systémů, dat a výjimek se obvykle pohybuje mezi 1 500 a 4 000 Kč."
+      }
+    ]
+  },
+  "Sluzba-prevzeti": {
+    "h1": "Převzetí aplikace bez chaosu a unáhleného přepisu.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Služby",
+        "path": "/sluzby/"
+      },
+      {
+        "name": "Převzetí aplikace",
+        "path": "/sluzby/prevzeti-aplikace/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Můžete převzít i aplikaci bez dokumentace?",
+        "a": "Ano. To je běžná situace, jen je potřeba počítat s úvodní fází mapování přes kód, infrastrukturu a znalost lidí uvnitř firmy."
+      },
+      {
+        "q": "Co když je aplikace technicky zastaralá?",
+        "a": "Neznamená to automaticky přepis. Nejdřív zjistím, jaké konkrétní problémy zastaralost způsobuje provozu, bezpečnosti nebo rychlosti dalšího vývoje, a podle toho navrhnu postup."
+      },
+      {
+        "q": "Jde převzetí udělat za běhu produkce?",
+        "a": "Ano. To je běžný stav, a právě proto začínám přístupy, zálohami a nasazením, ne zásahem do kódu."
+      },
+      {
+        "q": "Spolupracujete s interním týmem?",
+        "a": "Ano. U převzetí je to často klíčové: interní znalost procesu a technické mapování se musí spojit."
+      },
+      {
+        "q": "V jakých technologiích převzetí děláte?",
+        "a": ".NET a ASP.NET Core, React, Next.js, TypeScript, SQL Server a PostgreSQL. U jiného stacku řeknu na první schůzce, jestli dává smysl, abych to byl já."
+      }
+    ]
+  },
+  "Ostrava": {
+    "h1": "Weby a aplikace na míru v Ostravě.",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Služby",
+        "path": "/sluzby/"
+      },
+      {
+        "name": "Ostrava",
+        "path": "/ostrava/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Přijedete osobně?",
+        "a": "Ano, v Ostravě a okolí přijedu na úvodní schůzku i kdykoliv později, když to dává smysl. Průběžné ukázky děláme klidně online."
+      },
+      {
+        "q": "Pracujete i pro firmy mimo Ostravu?",
+        "a": "Ano, po celé České republice. Spolupráce běží online, osobní schůzku domluvíme podle potřeby."
+      },
+      {
+        "q": "Kolik stojí web nebo aplikace pro firmu v Ostravě?",
+        "a": "Firemní web od 6 900 Kč, webová aplikace nebo interní systém od 14 900 Kč, propojení systémů od 9 900 Kč, ceny jsou konečné, nejsem plátce DPH. Cenu konkrétní dodávky potvrdím předem."
+      },
+      {
+        "q": "Děláte průmyslovou automatizaci?",
+        "a": "Ne. Automatizací myslím propojení firemních systémů a dat, například účetnictví, CRM, e-shopu nebo pokladny. Řízení strojů, PLC a výrobních linek nedělám."
+      }
+    ]
+  },
+  "Pruvodce": {
+    "h1": "Průvodce z praxe",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Průvodce",
+        "path": "/pruvodce/"
+      }
+    ]
+  },
+  "Pruvodce-kolik-stoji-web": {
+    "h1": "Kolik stojí webové stránky pro firmu",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Průvodce",
+        "path": "/pruvodce/"
+      },
+      {
+        "name": "Kolik stojí webové stránky",
+        "path": "/pruvodce/kolik-stoji-webove-stranky/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Proč je jeden web za 7 tisíc a jiný za 70 tisíc?",
+        "a": "Rozdíl je v rozsahu obsahu, vlastních funkcích a v tom, kolik návrhové práce web dostane. Jednostránková prezentace jedné služby a katalog s kategoriemi, filtrováním a napojením na firemní systém jsou dvě různé věci."
+      },
+      {
+        "q": "Platí se něco dál po spuštění?",
+        "a": "Doména a provoz ano, ale u menších webů jde o nízké nebo nulové infrastrukturní náklady. Žádné povinné měsíční licence za platformu neúčtuji."
+      },
+      {
+        "q": "Je levnější WordPress?",
+        "a": "Na začátku často ano. Rozdíl pak doplácíte průběžnými aktualizacemi pluginů a rizikem, že se navzájem rozbijí."
+      },
+      {
+        "q": "Co když nemám hotové texty?",
+        "a": "Nevadí, web jde začít i bez nich. Navrhnu strukturu a pořadí informací a texty do ní doladíme společně. Počítejte ale s tím, že obsah bývá nejčastější důvod, proč se projekt protáhne."
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  "Pruvodce-kolik-stoji-aplikace": {
+    "h1": "Kolik stojí webová aplikace a jak ji zadat",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Průvodce",
+        "path": "/pruvodce/"
+      },
+      {
+        "name": "Kolik stojí webová aplikace",
+        "path": "/pruvodce/kolik-stoji-webova-aplikace/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dá se aplikace nacenit bez specifikace?",
+        "a": "Rámcově ano, přesně ne. Bez specifikace dám odhad nebo návrh první etapy. Přesné číslo bez kontextu bývá spíš iluze než užitečná informace."
+      },
+      {
+        "q": "Musíme mít wireframy?",
+        "a": "Ne. Pro start je důležitější proces, role a očekávaný výsledek. Návrh obrazovek připravím já."
+      },
+      {
+        "q": "Má smysl nacenit nejdřív jen první etapu?",
+        "a": "Ano. To je nejrozumnější forma prvního odhadu. Navazující etapy se nacení, až bude jasné, co první etapa ukázala."
+      },
+      {
+        "q": "Zlevní vývoj AI?",
+        "a": "Trochu, ale méně, než se často slibuje. AI zrychlí rutinní část implementace, návrh, kontrola a odpovědnost za výsledek ale zůstávají stejné."
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  "Pruvodce-prevzeti": {
+    "h1": "Převzetí aplikace: co ověřit jako první",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Průvodce",
+        "path": "/pruvodce/"
+      },
+      {
+        "name": "Převzetí aplikace",
+        "path": "/pruvodce/jak-prevzit-aplikaci/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Je dokumentace nutná?",
+        "a": "Ne, ale pomáhá. Důležité je přistoupit k převzetí strukturovaně a nespoléhat se jen na ústní předání."
+      },
+      {
+        "q": "Má smysl řešit testy hned?",
+        "a": "Ano, ale podle priority. Nejdřív je potřeba chránit nejrizikovější části systému a nasazení."
+      },
+      {
+        "q": "Lze převzetí udělat za běhu produkce?",
+        "a": "Ano. To je běžný stav, a právě proto je důležité držet první kroky pod kontrolou."
+      },
+      {
+        "q": "Co když původní dodavatel nespolupracuje?",
+        "a": "Převzetí jde i tak, jen je audit delší: znalost se pak skládá z kódu, infrastruktury a lidí ve firmě. Přístupy k účtům, které vlastníte, získáte i bez jeho součinnosti."
+      }
+    ],
+    "checked": "2026-12-04"
+  },
+  "Pruvodce-pohoda": {
+    "h1": "Napojení na POHODU: API, XML import a mServer",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Průvodce",
+        "path": "/pruvodce/"
+      },
+      {
+        "name": "Import do Pohody",
+        "path": "/pruvodce/import-do-pohody/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Potřebuji mServer, nebo stačí XML import?",
+        "a": "Pro občasné dávky stačí XML import. mServer dává smysl, když mají doklady přecházet průběžně a bez člověka, nebo když konektor obsluhuje víc účetních jednotek."
+      },
+      {
+        "q": "Funguje napojení i na POHODU, kterou provozuje hostingová firma?",
+        "a": "Ano, ale přístup pro mServer musí zřídit poskytovatel. Počítejte s tím, že to může trvat déle než samotný vývoj."
+      },
+      {
+        "q": "Kolik stojí konektor do POHODY?",
+        "a": "Jeden konektor od 9 900 Kč, s monitoringem a upozorněním na chyby od 19 900 Kč. Úvodní analýza dat a výjimek 1 500 až 4 000 Kč."
+      },
+      {
+        "q": "Kdo konektor hlídá, když se něco rozbije?",
+        "a": "Chybu zachytí konektor sám: každý přenos loguje a při chybě pošle upozornění. Kdo ji pak řeší, domluvíme předem: buď já v rámci správy, nebo váš tým."
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  "Pruvodce-evidence-zakazek": {
+    "h1": "Evidence zakázek bez Excelu",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Průvodce",
+        "path": "/pruvodce/"
+      },
+      {
+        "name": "Evidence zakázek bez Excelu",
+        "path": "/pruvodce/evidence-zakazek-bez-excelu/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kdy Excel ještě stačí?",
+        "a": "Když zakázky eviduje málo lidí, stav je jednoduchý a tabulka nevytváří pravidelné dohledávání nebo chyby."
+      },
+      {
+        "q": "Musí první systém pokrýt celý provoz?",
+        "a": "Ne. Často je lepší začít jen evidencí a stavovým workflow pro jednu část zakázek."
+      },
+      {
+        "q": "Co s historickými daty v Excelu?",
+        "a": "Dají se převést. Jestli všechna, záleží na tom, k čemu je potřebujete: často stačí import rozpracovaných zakázek, historie má smysl hlavně kvůli reportingu."
+      },
+      {
+        "q": "Kolik evidence zakázek na míru stojí?",
+        "a": "Menší interní nástroj od 14 900 Kč, standardní aplikace s uživateli a workflow od 19 900 Kč. Cenu první etapy potvrdím předem."
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  "Pruvodce-poptavky": {
+    "h1": "Jak automaticky zpracovat poptávky z webu",
+    "crumbs": [
+      {
+        "name": "Úvod",
+        "path": "/"
+      },
+      {
+        "name": "Průvodce",
+        "path": "/pruvodce/"
+      },
+      {
+        "name": "Poptávky z webu",
+        "path": "/pruvodce/automaticke-zpracovani-poptavek/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Musíme automatizovat celý obchodní proces?",
+        "a": "Ne. Často stačí začít příjmem poptávky, tříděním a předáním do dalšího kroku."
+      },
+      {
+        "q": "Je lepší CRM, nebo vlastní systém?",
+        "a": "Záleží na procesu. CRM může stačit pro evidenci. Vlastní systém dává smysl tam, kde poptávka těsně navazuje na nabídku, realizaci nebo interní workflow."
+      },
+      {
+        "q": "Lze automatizovat i poptávky z e-mailu?",
+        "a": "Ano, ale je potřeba jasně určit pravidla, kontrolu a situace, které musí zůstat člověku."
+      },
+      {
+        "q": "Kolik stojí automatické zpracování poptávek?",
+        "a": "Napojení formuláře na e-mail nebo CRM od 9 900 Kč, systém pro poptávky a zakázky na míru od 14 900 Kč."
+      }
+    ],
+    "checked": "2026-12-18"
+  }
+}

@@ -2,6 +2,11 @@ import { hasAnalyticsConsent } from "@/lib/consent";
 
 export type AnalyticsEventName =
   | "booking_click"
+  | "contact_cta_click"
+  | "guide_click"
+  | "outbound_click"
+  | "project_type_select"
+  | "reference_click"
   | "contact_email_click"
   | "contact_phone_click"
   | "form_start"

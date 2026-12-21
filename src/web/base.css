@@ -1,0 +1,92 @@
+/* Shared base for the pages converted from Claude Design (src/web/*). */
+html{scroll-behavior:smooth}
+body{margin:0;background:#F4F5F2}
+
+/* Real form fields drawn to look exactly like the design's field boxes (.field span.in). */
+.web .field .in{box-sizing:border-box;display:block;width:100%;margin:0;border:1px solid #C9CEC5;border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;font-weight:400;line-height:normal;color:#16202F;background:#FAFAF8}
+.web .field .in::placeholder{color:#666D7B;opacity:1}
+.web .field textarea.in{resize:vertical;box-sizing:content-box;width:calc(100% - 30px)}
+.web .field .in:focus,.web .field .in.sel:focus-within{outline:2px solid #B8521D;outline-offset:1px}
+.web .field{min-width:0}
+.web .field .in.sel{position:relative}
+.web .field .in.sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;border:0;font:inherit;cursor:pointer}
+.web .field .in.sel svg{pointer-events:none}
+.web button.btn{border:0;font-family:inherit;line-height:normal;cursor:pointer}
+.web form[aria-busy="true"] button.btn{opacity:.6;cursor:progress}
+.web .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.web .fstatus{margin:0;font-size:15px;font-weight:600;line-height:1.5}
+.web .fstatus.sent{color:#1E7A4C}
+.web .fstatus.error{color:#B3261E}
+
+/* ================= Motion: same language as the approved animated homepage =================
+   Intro plays with CSS only. Scroll reveals hide content only while html has .js (set inline
+   before paint and removed again if WebMotion does not start), so a failed script never hides
+   the page. prefers-reduced-motion turns everything static. */
+:root{--eo:cubic-bezier(.16,1,.3,1);--eq:cubic-bezier(.22,1,.36,1);--ec:cubic-bezier(.215,.61,.355,1)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes fadeRise{from{opacity:0;translate:0 20px}to{opacity:1;translate:none}}
+@keyframes blurIn{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+@keyframes up{from{opacity:0;translate:0 28px}to{opacity:1;translate:none}}
+@keyframes curtain{from{clip-path:inset(0 0 100% 0 round 0 0 0 28px)}to{clip-path:inset(0 0 0 0 round 0 0 0 28px)}}
+@keyframes settle{from{scale:1.12}to{scale:1}}
+@keyframes drawX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{from{opacity:0;translate:0 10px;scale:.92}to{opacity:1;translate:none;scale:1}}
+@keyframes dash{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+
+/* intro: header (homepage), headline word by word, then the rest of the opening section */
+.web .hd{animation:fadeDown .8s var(--eo) backwards}
+/* words stay inline so the headline wraps exactly as designed */
+.web h1 .wd{animation:blurIn 1.1s var(--eo) backwards;animation-delay:calc(.16s + var(--i) * 52ms)}
+.web :is(.hero,.shero,.cs-hero,.khero,.ab-hero) > :first-child > :not(h1),
+.web :is(.phero,.art-hero) > :not(h1){animation:fadeRise .95s var(--eo) backwards;animation-delay:1s}
+.web :is(.hero,.shero,.cs-hero,.khero,.ab-hero) > :first-child > :nth-child(1),
+.web :is(.phero,.art-hero) > :nth-child(1){animation-delay:.05s}
+.web :is(.hero,.shero,.cs-hero,.khero,.ab-hero) > :first-child > :nth-child(2),
+.web :is(.phero,.art-hero) > :nth-child(2){animation-delay:.12s}
+.web :is(.hero,.shero,.cs-hero,.khero,.ab-hero) > :first-child > :nth-child(3),
+.web :is(.phero,.art-hero) > :nth-child(3){animation-delay:.62s}
+.web :is(.hero,.shero,.cs-hero,.khero,.ab-hero) > :first-child > :nth-child(4),
+.web :is(.phero,.art-hero) > :nth-child(4){animation-delay:.72s}
+.web :is(.hero,.shero,.cs-hero,.khero,.ab-hero) > :first-child > :nth-child(5),
+.web :is(.phero,.art-hero) > :nth-child(5){animation-delay:.82s}
+.web :is(.hero,.shero,.cs-hero,.khero,.ab-hero) > :first-child > :nth-child(6),
+.web :is(.phero,.art-hero) > :nth-child(6){animation-delay:.92s}
+.web :is(.shero,.cs-hero,.khero,.ab-hero) > :nth-child(n+2){animation:fadeRise 1.1s var(--eo) .35s backwards}
+.web .facts{position:relative;border-top-color:transparent}
+.web .facts::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#16202F;transform-origin:left;animation:drawX 1.1s var(--eq) .78s backwards}
+.web [data-count]{font-variant-numeric:tabular-nums}
+@media (min-width:960px){
+  .web .hero-photo{overflow:hidden;border-radius:0 0 0 28px;animation:curtain 1.25s var(--eq) .05s backwards}
+  .web .hero-photo img{animation:settle 1.8s var(--eo) .05s backwards}
+}
+
+/* one-time reveal on scroll */
+.js .web [data-rv="up"]:not(.in),.js .web [data-rv="g"]:not(.in) > *{opacity:0}
+.js .web [data-rv="up"].in{animation:up 1s var(--eo) backwards;animation-delay:var(--d,0s)}
+.js .web [data-rv="g"].in > *{animation:up .95s var(--eo) backwards}
+.js .web [data-rv="g"].in > :nth-child(2){animation-delay:.08s}
+.js .web [data-rv="g"].in > :nth-child(3){animation-delay:.16s}
+.js .web [data-rv="g"].in > :nth-child(4){animation-delay:.24s}
+.js .web [data-rv="g"].in > :nth-child(5){animation-delay:.32s}
+.js .web [data-rv="g"].in > :nth-child(n+6){animation-delay:.4s}
+.js .web [data-rv]:not(.in) h2.disp{filter:blur(8px)}
+.web h2.disp{transition:filter .9s var(--ec) .06s}
+
+/* homepage services tile: spreadsheets, e-mails, folders -> one system */
+.js .web .svc:not(.in) .flow > *{opacity:0}
+.js .web .svc.in .flow > *{animation:pop .6s var(--eo) backwards;animation-delay:calc(.5s + var(--i) * .13s)}
+.js .web .svc.in .flow .fl-arrow path{stroke-dasharray:60;animation:dash .55s var(--eq) backwards;animation-delay:calc(.5s + var(--i) * .13s)}
+
+/* smooth FAQ answers, press feedback */
+.web .faq{interpolate-size:allow-keywords}
+.web .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--eo),content-visibility .45s allow-discrete}
+.web .faq details[open]::details-content{block-size:auto}
+.web :is(.btn,.head-cta,.foot-up,.fcta):active{scale:.97}
+
+@media (prefers-reduced-motion:reduce){
+  .web .hd,.web h1 .wd,.web .facts::before,.web .hero-photo,.web .hero-photo img,
+  .web :is(.hero,.shero,.cs-hero,.khero,.ab-hero,.phero,.art-hero) *,
+  .js .web [data-rv],.js .web [data-rv] *{animation:none !important}
+  .js .web [data-rv="up"],.js .web [data-rv="g"] > *,.js .web .svc .flow > *{opacity:1 !important}
+  .js .web [data-rv] h2.disp{filter:none !important}
+}

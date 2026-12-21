@@ -34,6 +34,19 @@ function redirectLocation(requestUrl: URL, rule?: WorkerRedirectRule) {
   return target.toString();
 }
 
+/**
+ * Next.js static export saves route segment prefetch files as nested folders
+ * (`/kontakt/__next.!KHdlYik/kontakt/__PAGE__.txt`), but the client asks for them with dots
+ * (`/kontakt/__next.!KHdlYik.kontakt.__PAGE__.txt`). Returns the nested path, or null.
+ */
+export function prefetchSegmentPath(pathname: string): string | null {
+  const match = pathname.match(/^(.*\/)__next\.([^/]+)\.txt$/);
+  if (!match) return null;
+  const segments = match[2].split(".");
+  if (segments.length < 2 || segments[0].startsWith("_")) return null;
+  return `${match[1]}__next.${segments[0]}/${segments.slice(1).join("/")}.txt`;
+}
+
 export async function handleRequest(
   request: Request,
   assetFetch: AssetFetch,
@@ -51,6 +64,13 @@ export async function handleRequest(
 
   if (rule) {
     return Response.redirect(redirectLocation(url, rule), rule.status);
+  }
+
+  const segmentFile = prefetchSegmentPath(url.pathname);
+  if (segmentFile) {
+    const assetUrl = new URL(url);
+    assetUrl.pathname = segmentFile;
+    return assetFetch(new Request(assetUrl, request));
   }
 
   return assetFetch(request);

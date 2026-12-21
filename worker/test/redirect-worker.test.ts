@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import redirectArtifact from "../generated/redirects.json";
-import worker, { handleRequest, type AssetFetch } from "../src/index";
+import worker, { handleRequest, prefetchSegmentPath, type AssetFetch } from "../src/index";
 
 const canonicalOrigin = "https://www.halatao.cz";
 const query = "?utm_source=edge-test&utm_medium=validation";
@@ -21,14 +21,14 @@ async function expectRedirect(source: string, expectedTarget: string, status = 3
 }
 
 test("generated artifact exposes the complete categorized redirect manifest", () => {
-  assert.equal(redirectArtifact.generatedRuleCount, 727);
-  assert.equal(Object.keys(rules).length, 727);
+  assert.equal(redirectArtifact.generatedRuleCount, 932);
+  assert.equal(Object.keys(rules).length, 932);
 
   const counts = Object.values(rules).reduce<Record<string, number>>((result, rule) => {
     result[rule.category] = (result[rule.category] ?? 0) + 1;
     return result;
   }, {});
-  assert.deepEqual(counts, { canonicalization: 342, legacy: 343, "content-merge": 42 });
+  assert.deepEqual(counts, { canonicalization: 43, legacy: 847, "content-merge": 42 });
 });
 
 test("every exact manifest source redirects directly and preserves its query", async () => {
@@ -44,13 +44,33 @@ test("every exact manifest source redirects directly and preserves its query", a
 
 test("host, protocol and path normalization compose into one hop", async () => {
   const cases = [
-    ["http://halatao.cz/cs/sluzby?from=apex", `${canonicalOrigin}/cs/sluzby/?from=apex`],
-    ["http://www.halatao.cz/?from=http", `${canonicalOrigin}/cs/?from=http`],
-    ["https://halatao.cz/cs/sluzby/", `${canonicalOrigin}/cs/sluzby/`],
+    ["http://halatao.cz/sluzby?from=apex", `${canonicalOrigin}/sluzby/?from=apex`],
+    ["http://www.halatao.cz/?from=http", `${canonicalOrigin}/?from=http`],
+    ["https://halatao.cz/sluzby/", `${canonicalOrigin}/sluzby/`],
     ["https://halatao.cz/robots.txt?check=1", `${canonicalOrigin}/robots.txt?check=1`],
   ] as const;
 
   for (const [source, target] of cases) await expectRedirect(source, target);
+});
+
+test("old addresses reach the new pages in one hop", async () => {
+  const cases = [
+    ["/cs/", "/", 301],
+    ["/cz/", "/", 301],
+    ["/cs/sluzby/vyvoj-webovych-aplikaci-na-miru/", "/sluzby/webove-aplikace-a-systemy/", 301],
+    ["/cz/sluzby/vyvoj-webovych-aplikaci-na-miru", "/sluzby/webove-aplikace-a-systemy/", 301],
+    ["/cs/pripadovky/crm-pro-realitniho-maklere/", "/reference/realio/", 301],
+    ["/cs/lokace/ostrava/", "/ostrava/", 301],
+    ["/automatizace/", "/sluzby/automatizace/", 301],
+    ["/en/", "/", 301],
+    ["/en/services/custom-web-application-development/", "/", 301],
+    ["/kontakt", "/kontakt/", 308],
+    ["/sluzby/index.html", "/sluzby/", 308],
+  ] as const;
+
+  for (const [source, target, status] of cases) {
+    await expectRedirect(`${canonicalOrigin}${source}`, `${canonicalOrigin}${target}`, status);
+  }
 });
 
 test("production file requests normalize origin before asset lookup", async () => {
@@ -166,13 +186,15 @@ test("required merge, GSC, location, automation and exact Czech legacy families 
 
 test("canonical pages, files, assets and unknown paths use the asset binding", async () => {
   const passthroughPaths = [
-    "/cs/",
+    "/",
+    "/sluzby/",
+    "/pruvodce/import-do-pohody/",
     "/robots.txt",
     "/sitemap.xml",
     "/llms.txt",
     "/icon.svg",
     "/_next/static/example.js",
-    "/og/halatao-social.svg",
+    "/og/halatao-social.png",
     "/neexistujici-seo-test-url/",
     "/cz/neexistujici-seo-test-url/",
     "/_next/static/neexistujici-test.js",
@@ -192,10 +214,10 @@ test("canonical pages, files, assets and unknown paths use the asset binding", a
 test("workers.dev keeps preview redirects and assets on the preview origin", async () => {
   const previewOrigin = "https://halatao.ondrej-halata.workers.dev";
 
-  await expectRedirect(`${previewOrigin}/${query}`, `${previewOrigin}/cs/${query}`);
+  await expectRedirect(`${previewOrigin}/cs/${query}`, `${previewOrigin}/${query}`, 301);
 
   let assetCalls = 0;
-  const response = await handleRequest(new Request(`${previewOrigin}/cs/`), async () => {
+  const response = await handleRequest(new Request(`${previewOrigin}/`), async () => {
     assetCalls += 1;
     return new Response("preview asset", { status: 200 });
   });
@@ -206,12 +228,12 @@ test("workers.dev keeps preview redirects and assets on the preview origin", asy
 
 test("production apex normalizes to www while canonical www serves assets", async () => {
   await expectRedirect(
-    "https://halatao.cz/cs/?source=apex",
-    `${canonicalOrigin}/cs/?source=apex`,
+    "https://halatao.cz/sluzby/?source=apex",
+    `${canonicalOrigin}/sluzby/?source=apex`,
   );
 
   let assetCalls = 0;
-  const response = await handleRequest(new Request(`${canonicalOrigin}/cs/`), async () => {
+  const response = await handleRequest(new Request(`${canonicalOrigin}/sluzby/`), async () => {
     assetCalls += 1;
     return new Response("canonical asset", { status: 200 });
   });
@@ -222,7 +244,7 @@ test("production apex normalizes to www while canonical www serves assets", asyn
 
 test("default Worker entrypoint delegates only to env.ASSETS", async () => {
   let receivedUrl: string | undefined;
-  const response = await worker.fetch(new Request(`${canonicalOrigin}/en/`), {
+  const response = await worker.fetch(new Request(`${canonicalOrigin}/kontakt/`), {
     ASSETS: {
       async fetch(request) {
         receivedUrl = request.url;
@@ -232,7 +254,7 @@ test("default Worker entrypoint delegates only to env.ASSETS", async () => {
   });
 
   assert.equal(response.status, 200);
-  assert.equal(receivedUrl, `${canonicalOrigin}/en/`);
+  assert.equal(receivedUrl, `${canonicalOrigin}/kontakt/`);
 });
 
 test("origin passthrough preserves method, headers and body", async () => {
@@ -258,4 +280,19 @@ test("origin passthrough preserves method, headers and body", async () => {
     header: "preserved",
     body: "request-body",
   });
+});
+
+test("dotted prefetch segment requests map to the exported nested files", async () => {
+  assert.equal(prefetchSegmentPath("/kontakt/__next.!KHdlYik.kontakt.__PAGE__.txt"), "/kontakt/__next.!KHdlYik/kontakt/__PAGE__.txt");
+  assert.equal(prefetchSegmentPath("/kontakt/__next.!KHdlYik.kontakt.txt"), "/kontakt/__next.!KHdlYik/kontakt.txt");
+  assert.equal(prefetchSegmentPath("/__next.!KHdlYik.__PAGE__.txt"), "/__next.!KHdlYik/__PAGE__.txt");
+  assert.equal(prefetchSegmentPath("/kontakt/__next._full.txt"), null);
+  assert.equal(prefetchSegmentPath("/kontakt/__next.!KHdlYik.txt"), null);
+
+  let received: string | undefined;
+  await handleRequest(new Request(`${canonicalOrigin}/sluzby/__next.!KHdlYik.sluzby.__PAGE__.txt?_rsc=abc`), async (request) => {
+    received = request.url;
+    return new Response("segment", { status: 200 });
+  });
+  assert.equal(received, `${canonicalOrigin}/sluzby/__next.!KHdlYik/sluzby/__PAGE__.txt?_rsc=abc`);
 });

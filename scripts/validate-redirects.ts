@@ -9,8 +9,7 @@ import {
   type ExpandedSeoRedirectRule,
   type SeoRedirectManifest,
 } from "../config/seo-redirects";
-import { getAllPages } from "../src/content/registry";
-import { buildPagePath } from "../src/lib/routing";
+import { newSitePages } from "../config/site-migration";
 
 type RouteInventoryItem = {
   indexable: boolean;
@@ -83,16 +82,11 @@ function findRedirectCycles(rules: readonly ExpandedSeoRedirectRule[]) {
 }
 
 function buildRouteInventory(errors: string[]) {
+  // Live HTML routes of the new site (src/app/(web)) plus the legal pages.
   const inventory = new Map<string, RouteInventoryItem>();
-
-  for (const page of getAllPages()) {
-    const path = buildPagePath(page);
-    if (inventory.has(path)) {
-      errors.push(`Route inventory contains duplicate canonical path '${path}'.`);
-    }
-    inventory.set(path, { indexable: page.indexable, source: page.id });
+  for (const path of newSitePages) {
+    inventory.set(path, { indexable: true, source: `src/app/(web)${path}page.tsx` });
   }
-
   for (const route of nonRegistryHtmlRoutes) {
     if (!existsSync(resolve(process.cwd(), route.sourceFile))) {
       errors.push(
@@ -100,11 +94,10 @@ function buildRouteInventory(errors: string[]) {
       );
     }
     if (inventory.has(route.path)) {
-      errors.push(`Non-registry redirect target '${route.path}' collides with the content registry.`);
+      errors.push(`Non-registry redirect target '${route.path}' collides with a new-site page.`);
     }
     inventory.set(route.path, { indexable: route.indexable, source: route.sourceFile });
   }
-
   return inventory;
 }
 

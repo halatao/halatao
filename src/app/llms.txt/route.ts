@@ -1,35 +1,38 @@
 import { NextResponse } from "next/server";
 
-import { getIndexablePages } from "@/content/registry";
-import { buildPagePath } from "@/lib/routing";
 import { siteConfig } from "@/lib/site";
+import { webPages } from "@/web/meta";
 
 export const dynamic = "force-static";
 
-export function GET() {
-  const topPages = getIndexablePages()
-    .slice(0, 20)
-    .map((page) => `- ${siteConfig.siteUrl}${buildPagePath(page)} :: ${page.hero.title}`)
-    .join("\n");
+const sections: { heading: string; prefix: (path: string) => boolean }[] = [
+  { heading: "Main pages", prefix: (p) => ["/", "/o-mne/", "/kontakt/", "/reference/", "/sluzby/", "/ostrava/", "/pruvodce/"].includes(p) },
+  { heading: "Services", prefix: (p) => p.startsWith("/sluzby/") && p !== "/sluzby/" },
+  { heading: "Guides from delivered projects", prefix: (p) => p.startsWith("/pruvodce/") && p !== "/pruvodce/" },
+  { heading: "Case studies", prefix: (p) => p.startsWith("/reference/") && p !== "/reference/" },
+];
 
+export function GET() {
+  const pages = Object.values(webPages);
   const content = [
-    `# ${siteConfig.name}`,
-    `${siteConfig.name} is an independent software partner focused on custom web applications, existing app takeover, internal tools, automations, integrations, and contract development support.`,
+    "# Ondřej Halata",
     "",
-    "## Audience",
-    "Business buyers, product teams, and companies evaluating commercial software delivery help. This is not a job-seeking portfolio.",
+    "> Bc. Ondřej Halata, vývojář webových aplikací a interních systémů, Ostrava, IČO 21727236. Webové aplikace a interní systémy na míru, firemní weby, automatizace a propojení systémů (např. POHODA), převzetí aplikace po jiném vývojáři. Projekt klient řeší přímo s ním, od návrhu po provoz. Web je v češtině.",
     "",
-    "## Priority pages",
-    topPages,
-    "",
+    ...sections.flatMap(({ heading, prefix }) => [
+      `## ${heading}`,
+      ...pages
+        .filter((page) => prefix(page.path))
+        .map((page) => `- [${page.title}](${siteConfig.siteUrl}${page.path}): ${page.description}`),
+      "",
+    ]),
     "## Contact",
-    `Email: ${siteConfig.email}`,
-    `Phone: ${siteConfig.phoneDisplay}`,
+    `- E-mail: ${siteConfig.email}`,
+    `- Phone: ${siteConfig.phoneDisplay}`,
+    "",
   ].join("\n");
 
   return new NextResponse(content, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-    },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }
