@@ -105,7 +105,7 @@ a{color:#16202F}a:hover{color:#0B121D}
 .fcta{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:12px;background:#16202F;color:#FFFFFF;padding:8px 20px 8px 8px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 18px 40px -16px rgba(22,32,47,.6)}
 .fcta img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:62% 32%}
 .fcta svg{color:#F0A372;transition:transform .45s cubic-bezier(.25,1,.5,1)}
-.fcta:hover svg{transform:translateX(4px)}
+.fcta:hover{color:#FFFFFF}.fcta:hover svg{transform:translateX(4px)}
 .fcta.off{opacity:0;pointer-events:none;transform:translateY(12px)}
 .fcta{transition:opacity .3s,transform .3s}
 .opts{font-size:13px;font-weight:400;line-height:1.5;color:#666D7B}
