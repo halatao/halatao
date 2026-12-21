@@ -80,7 +80,7 @@ const business = {
   taxID: "21727236",
   identifier: { "@type": "PropertyValue", propertyID: "IČO", value: "21727236" },
   address: { "@type": "PostalAddress", addressLocality: "Ostrava", addressCountry: "CZ" },
-  areaServed: [{ "@type": "City", name: "Ostrava" }, { "@type": "Country", name: "Česko" }],
+  areaServed: [{ "@type": "City", name: "Ostrava" }, { "@type": "AdministrativeArea", name: "Moravskoslezský kraj" }, { "@type": "Country", name: "Česko" }],
   founder: { "@id": PERSON_ID },
   sameAs: siteConfig.sameAs,
   hasOfferCatalog: {
