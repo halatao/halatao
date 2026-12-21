@@ -2,8 +2,8 @@ import { stat } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const requiredAssets = [
-  ["out/cs/index.html", "Czech homepage"],
-  ["out/en/index.html", "English homepage"],
+  ["out/index.html", "homepage"],
+  ["out/kontakt/index.html", "contact page"],
   ["out/sitemap.xml", "sitemap"],
   ["out/robots.txt", "robots file"],
   ["out/404.html", "custom 404 page"],

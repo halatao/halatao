@@ -1,6 +1,7 @@
 import { isNoindexedByPolicy } from "../src/content/indexation";
 import { getAllPages } from "../src/content/registry";
 import { buildPagePath } from "../src/lib/routing";
+import { isNewSitePage, migratePath, newSitePages } from "./site-migration";
 
 export const canonicalOrigin = "https://www.halatao.cz" as const;
 
@@ -573,15 +574,77 @@ export const seoRedirectManifest: SeoRedirectManifest = {
   htmlTrailingSlash: true,
   defaultStatus: 308,
   defaultQueryPolicy: "preserve",
-  rules: allowPolicyNoindexTargets([
-    ...rootRules,
-    ...activeRouteCanonicalizationRules,
-    ...legacyCzRules,
-    ...historicalHtmlRules,
-    ...mergedInquiryThankYouRules,
-    ...fileLikeLegacyRules,
-  ]),
+  rules: migrateToNewSite(
+    expandSeoRedirectRules({
+      rules: allowPolicyNoindexTargets([
+        ...rootRules,
+        ...activeRouteCanonicalizationRules,
+        ...legacyCzRules,
+        ...historicalHtmlRules,
+        ...mergedInquiryThankYouRules,
+        ...fileLikeLegacyRules,
+      ]),
+    } as SeoRedirectManifest),
+  ),
 };
+
+/**
+ * Rewrites the old site's redirects for the new site (config/site-migration.ts):
+ * - every old redirect keeps its source but lands on the new page in one hop,
+ * - every old page (both languages, with and without slash or index.html) redirects (301),
+ * - new pages get their slash and index.html aliases (308),
+ * - nothing redirects away from a page of the new site.
+ */
+function migrateToNewSite(legacyRules: readonly ExpandedSeoRedirectRule[]): ExactSeoRedirectRule[] {
+  const isLegalRoute = (path: string) => nonRegistryHtmlRoutes.some((route) => route.path === path);
+  const isLivePage = (path: string) => isNewSitePage(path) || isLegalRoute(path);
+  const legacyTarget = new Map<string, string>(legacyRules.map((rule) => [rule.source, rule.target]));
+  const resolveLegacy = (path: string) => {
+    for (let hops = 0; legacyTarget.has(path) && hops < 10; hops += 1) path = legacyTarget.get(path)!;
+    return path;
+  };
+  const migrationReason = "Moved to the new single-language site (FINALNI_STRUKTURA_WEBU.md, section 3).";
+  const rules = new Map<string, ExactSeoRedirectRule>();
+  const add = (rule: ExactSeoRedirectRule) => {
+    if (!isLivePage(rule.source) && rule.source !== rule.target && !rules.has(rule.source)) rules.set(rule.source, rule);
+  };
+
+  for (const path of newSitePages) {
+    if (path === "/") continue;
+    for (const source of canonicalAliases(path)) {
+      add(exactRedirect(source, path, "canonicalization", "Normalize a new-site page to its trailing-slash canonical path."));
+    }
+  }
+  add(exactRedirect("/index.html", "/", "canonicalization", "Remove the root index filename."));
+
+  for (const rule of legacyRules) {
+    const finalTarget = migratePath(resolveLegacy(rule.target), isLegalRoute);
+    // Rules that still end on a legal page keep their meaning; all others become migration redirects.
+    const unchanged = isLegalRoute(finalTarget);
+    add(
+      exactRedirect(
+        rule.source,
+        finalTarget,
+        unchanged || rule.category !== "canonicalization" ? rule.category : "legacy",
+        unchanged ? rule.reason : migrationReason,
+        {
+          status: unchanged ? rule.status : 301,
+          query: rule.query,
+          ...(rule.query === "drop" ? { queryReason: (rule as { queryReason?: string }).queryReason } : {}),
+        },
+      ),
+    );
+  }
+
+  for (const page of getAllPages()) {
+    const path = buildPagePath(page) as `/${string}/`;
+    if (isLivePage(path)) continue;
+    for (const source of htmlPathVariants(path)) {
+      add(exactRedirect(source, migratePath(path), "legacy", migrationReason, { status: 301 }));
+    }
+  }
+  return [...rules.values()];
+}
 
 export function expandSeoRedirectRules(
   manifest: SeoRedirectManifest = seoRedirectManifest,

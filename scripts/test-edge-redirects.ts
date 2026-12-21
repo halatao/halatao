@@ -11,7 +11,7 @@ const timeoutMs = Number.parseInt(process.env.SEO_EDGE_TIMEOUT_MS ?? "15000", 10
 const concurrency = Number.parseInt(process.env.SEO_EDGE_CONCURRENCY ?? "6", 10);
 const dryRun = process.argv.includes("--dry-run");
 const requestMethods = ["GET", "HEAD"] as const;
-const canonicalAssetPaths = [...pathPolicy.systemFiles, "/og/halatao-social.svg"] as const;
+const canonicalAssetPaths = [...pathPolicy.systemFiles, "/og/halatao-social.png"] as const;
 // Cloudflare Managed robots.txt may serve a hostname-specific 200 response
 // before the Worker runs. It is verified separately below.
 const originFilePaths = [
