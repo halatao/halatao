@@ -34,7 +34,7 @@ function offer(minPrice?: number) {
     "@type": "Offer",
     priceCurrency: "CZK",
     price: minPrice,
-    priceSpecification: { "@type": "PriceSpecification", minPrice, priceCurrency: "CZK", valueAddedTaxIncluded: false },
+    priceSpecification: { "@type": "PriceSpecification", minPrice, priceCurrency: "CZK" },
   };
 }
 
@@ -90,7 +90,7 @@ const business = {
       "@type": "Offer",
       priceCurrency: "CZK",
       price: services[name]!.minPrice,
-      priceSpecification: { "@type": "PriceSpecification", minPrice: services[name]!.minPrice, priceCurrency: "CZK", valueAddedTaxIncluded: false },
+      priceSpecification: { "@type": "PriceSpecification", minPrice: services[name]!.minPrice, priceCurrency: "CZK" },
       itemOffered: { "@id": url(`${webPages[name].path}#service`), "@type": "Service", name: services[name]!.name, url: url(webPages[name].path) },
     })),
   },
